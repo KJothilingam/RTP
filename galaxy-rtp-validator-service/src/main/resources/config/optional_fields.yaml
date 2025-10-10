@@ -1,14 +1,79 @@
+# RTP Field Categorization based on TCH RTP Message Specification v5.0
+# M = Mandatory, O = Optional, C = Conditional
+
+# Optional Fields (O) - User-selectable for testing
 optionalFields:
-  - RmtInf.Ustrd
-  - RmtInf.Strd
-  - ChrgsInf
+  - UETR
+  - ClrSysRef
+  - PstlAdr
   - UltmtDbtr
-  - InitgPty.PstlAdr
-  - Dbtr.PstlAdr
-  - Cdtr.PstlAdr
-  - Purp
-  - Tax
+  - UltmtCdtr
   - InstrForCdtrAgt
+  - Purp
+  - RmtInf
+  - Ustrd
+  - Strd
+  - RfrdDocInf
+  - RfrdDocAmt
+  - Invcr
+  - Invcee
+  - PrvsInstgAgt1
+  - PrvsInstgAgt2
+  - PrvsInstgAgt3
+  - IntrmyAgt1
+  - IntrmyAgt2
+  - IntrmyAgt3
+
+# Conditional Fields (C) - Required based on business rules
+conditionalFields:
+  - BICFI
+  - IBAN
+  - ClrSysMmbId
+  - Othr
+  - PrvsInstgAgt1Acct
+  - PrvsInstgAgt2Acct
+  - PrvsInstgAgt3Acct
+  - IntrmyAgt1Acct
+  - IntrmyAgt2Acct
+  - IntrmyAgt3Acct
+  - UltmtDbtrId
+  - UltmtCdtrId
+  - UltmtDbtrNm
+  - UltmtCdtrNm
+  - UltmtDbtrPstlAdr
+  - UltmtCdtrPstlAdr
+
+# Mandatory Fields (M) - Required in every message
+mandatoryFields:
+  - MsgId
+  - CreDtTm
+  - NbOfTxs
+  - TtlIntrBkSttlmAmt
+  - Ccy
+  - IntrBkSttlmDt
+  - SttlmInf
+  - SttlmMtd
+  - ClrSys
+  - Cd
+  - CdtTrfTxInf
+  - PmtId
+  - InstrId
+  - EndToEndId
+  - TxId
+  - PmtTpInf
+  - SvcLvl
+  - LclInstrm
+  - CtgyPurp
+  - IntrBkSttlmAmt
+  - ChrgBr
+  - Dbtr
+  - DbtrNm
+  - DbtrAcct
+  - DbtrAgt
+  - CdtrAgt
+  - Cdtr
+  - CdtrNm
+  - CdtrAcct
 
 invalidScenarios:
   - name: "MissingDebtorAccount"

@@ -2,11 +2,11 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>MSG674309010</MsgId>
-            <CreDtTm>2025-09-22T10:14:34.3095802</CreDtTm>
+            <MsgId>MSG460079010</MsgId>
+            <CreDtTm>2025-10-03T15:54:20.079669</CreDtTm>
             <NbOfTxs>1</NbOfTxs>
             <TtlIntrBkSttlmAmt Ccy="USD">110.00</TtlIntrBkSttlmAmt>
-            <IntrBkSttlmDt>2025-10-02</IntrBkSttlmDt>
+            <IntrBkSttlmDt>2025-10-13</IntrBkSttlmDt>
             <SttlmInf>
                 <SttlmMtd>CLRG</SttlmMtd>
                 <ClrSys>
@@ -16,9 +16,9 @@
         </GrpHdr>
         <CdtTrfTxInf>
             <PmtId>
-                <InstrId>INSTR674309010</InstrId>
-                <EndToEndId>E2E674309010</EndToEndId>
-                <TxId>TX674309010</TxId>
+                <InstrId>INSTR460079010</InstrId>
+                <EndToEndId>E2E460079010</EndToEndId>
+                <TxId>TX460079010</TxId>
             </PmtId>
             <PmtTpInf>
                 <SvcLvl>
@@ -35,12 +35,12 @@
             <ChrgBr>SLEV</ChrgBr>
             <InstgAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstgAgtBICFI_1758515674310</BICFI>
+                    <BICFI>DEFAULT_InstgAgtBICFI_1759486460080</BICFI>
                 </FinInstnId>
             </InstgAgt>
             <InstdAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstdAgtBICFI_1758515674310</BICFI>
+                    <BICFI>DEFAULT_InstdAgtBICFI_1759486460080</BICFI>
                 </FinInstnId>
             </InstdAgt>
             <Dbtr>
@@ -48,7 +48,7 @@
             </Dbtr>
             <DbtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_DbtrAcctIban_1758515674310</IBAN>
+                    <IBAN>DEFAULT_DbtrAcctIban_1759486460082</IBAN>
                 </Id>
                 <Nm>ABC Corporation Account</Nm>
             </DbtrAcct>
@@ -67,7 +67,7 @@
             </Cdtr>
             <CdtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_CdtrAcctIban_1758515674310</IBAN>
+                    <IBAN>DEFAULT_CdtrAcctIban_1759486460082</IBAN>
                 </Id>
                 <Nm>ABC Corporation Account</Nm>
             </CdtrAcct>

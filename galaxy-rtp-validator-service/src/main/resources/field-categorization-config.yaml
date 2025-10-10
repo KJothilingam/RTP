@@ -1,0 +1,352 @@
+# Field Categorization for PACS.008.001.08 based on RTP Message Specification v5.0
+# Total: 266 fields (148 Mandatory, 56 Optional, 62 Conditional)
+
+# ===== MANDATORY FIELDS (148) =====
+
+# Group Header (12 mandatory)
+MsgId: MANDATORY
+CreDtTm: MANDATORY
+NbOfTxs: MANDATORY
+TtlIntrBkSttlmAmt: MANDATORY
+Ccy: MANDATORY
+IntrBkSttlmDt: MANDATORY
+SttlmInf: MANDATORY
+SttlmMtd: MANDATORY
+ClrSys: MANDATORY
+Cd: MANDATORY
+GrpHdr: MANDATORY
+FIToFICstmrCdtTrf: MANDATORY
+
+# Credit Transfer Transaction Information (15 mandatory)
+CdtTrfTxInf: MANDATORY
+PmtId: MANDATORY
+InstrId: MANDATORY
+EndToEndId: MANDATORY
+TxId: MANDATORY
+PmtTpInf: MANDATORY
+SvcLvl: MANDATORY
+SvcLvlCd: MANDATORY
+LclInstrm: MANDATORY
+LclInstrmPrtry: MANDATORY
+CtgyPurp: MANDATORY
+CtgyPurpPrtry: MANDATORY
+IntrBkSttlmAmt: MANDATORY
+IntrBkSttlmAmtCcy: MANDATORY
+ChrgBr: MANDATORY
+
+# Instructing Agent (optional parent, children mandatory when present)
+InstgAgt: OPTIONAL
+InstgAgtFinInstnId: MANDATORY
+InstgAgtClrSysMmbId: MANDATORY
+InstgAgtMmbId: MANDATORY
+
+# Instructed Agent (optional parent, children mandatory when present)
+InstdAgt: OPTIONAL
+InstdAgtFinInstnId: MANDATORY
+InstdAgtClrSysMmbId: MANDATORY
+InstdAgtMmbId: MANDATORY
+
+# Debtor (3 mandatory)
+Dbtr: MANDATORY
+DbtrNm: MANDATORY
+DbtrAgt: MANDATORY
+
+# Debtor Agent (when parent is present, children mandatory)
+DbtrAgtFinInstnId: MANDATORY
+DbtrAgtFinInstnIdBICFI: OPTIONAL
+DbtrAgtFinInstnIdClrSysMmbId: OPTIONAL
+DbtrAgtFinInstnIdClrSysMmbIdMmbId: MANDATORY
+DbtrAgtAcct: OPTIONAL
+DbtrAgtAcctId: MANDATORY
+DbtrAgtAcctIdIBAN: CONDITIONAL
+DbtrAgtAcctIdOthr: CONDITIONAL
+DbtrAgtAcctIdOthrId: MANDATORY
+
+# Debtor Account (3 mandatory)
+DbtrAcct: MANDATORY
+DbtrAcctId: MANDATORY
+DbtrAcctIdIBAN: CONDITIONAL
+
+# Creditor (2 mandatory)
+Cdtr: MANDATORY
+CdtrNm: MANDATORY
+
+# Creditor Agent (when parent is present, children mandatory)
+CdtrAgt: MANDATORY
+CdtrAgtFinInstnId: MANDATORY
+CdtrAgtFinInstnIdBICFI: OPTIONAL
+CdtrAgtFinInstnIdClrSysMmbId: OPTIONAL
+CdtrAgtFinInstnIdClrSysMmbIdMmbIdTag: MANDATORY
+
+CdtrAgtAcct: OPTIONAL
+CdtrAgtAcctId: MANDATORY
+CdtrAgtAcctIdIBAN: CONDITIONAL
+CdtrAgtAcctIdOthr: CONDITIONAL
+CdtrAgtAcctIdOthrId: MANDATORY
+
+# Creditor Account (4 mandatory)
+CdtrAcct: MANDATORY
+CdtrAcctId: MANDATORY
+CdtrAcctIdIBAN: CONDITIONAL
+CdtrAcctNm: OPTIONAL
+
+# Previous Instructing Agent (when parent is present, children are mandatory)
+FinInstnId: MANDATORY
+MmbId: MANDATORY
+ClrSysMmbId: MANDATORY
+
+# Additional mandatory/conditional structure elements
+PrvsInstgAgt1FinInstnId: MANDATORY
+PrvsInstgAgt1BICFITag: CONDITIONAL
+PrvsInstgAgt1ClrSysMmbIdTag: CONDITIONAL
+PrvsInstgAgt1MmbIdTag: MANDATORY
+PrvsInstgAgt1AcctIdTag: MANDATORY
+PrvsInstgAgt1AcctIBANTag: CONDITIONAL
+PrvsInstgAgt1AcctOthrTag: CONDITIONAL
+PrvsInstgAgt1AcctOthrIdTag: MANDATORY
+
+PrvsInstgAgt2FinInstnId: MANDATORY
+PrvsInstgAgt2BICFITag: CONDITIONAL
+PrvsInstgAgt2ClrSysMmbId: CONDITIONAL
+PrvsInstgAgt2MmbId: MANDATORY
+PrvsInstgAgt2AcctId: MANDATORY
+PrvsInstgAgt2AcctIBAN: CONDITIONAL
+PrvsInstgAgt2AcctOthr: CONDITIONAL
+PrvsInstgAgt2AcctOthrId: MANDATORY
+
+PrvsInstgAgt3FinInstnId: MANDATORY
+PrvsInstgAgt3BICFI: CONDITIONAL
+PrvsInstgAgt3ClrSysMmbId: CONDITIONAL
+PrvsInstgAgt3MmbId: MANDATORY
+PrvsInstgAgt3AcctId: MANDATORY
+PrvsInstgAgt3AcctIBAN: CONDITIONAL
+PrvsInstgAgt3AcctOthr: CONDITIONAL
+PrvsInstgAgt3AcctOthrId: MANDATORY
+
+IntrmyAgt1FinInstnId: MANDATORY
+IntrmyAgt1BICFI: CONDITIONAL
+IntrmyAgt1ClrSysMmbId: CONDITIONAL
+IntrmyAgt1MmbId: MANDATORY
+IntrmyAgt1AcctId: MANDATORY
+IntrmyAgt1AcctIBAN: CONDITIONAL
+IntrmyAgt1AcctOthr: CONDITIONAL
+IntrmyAgt1AcctOthrId: MANDATORY
+
+IntrmyAgt2FinInstnId: MANDATORY
+IntrmyAgt2BICFI: CONDITIONAL
+IntrmyAgt2ClrSysMmbId: CONDITIONAL
+IntrmyAgt2MmbId: MANDATORY
+IntrmyAgt2AcctId: MANDATORY
+IntrmyAgt2AcctIBAN: CONDITIONAL
+IntrmyAgt2AcctOthr: CONDITIONAL
+IntrmyAgt2AcctOthrId: MANDATORY
+
+IntrmyAgt3FinInstnId: MANDATORY
+IntrmyAgt3BICFI: CONDITIONAL
+IntrmyAgt3ClrSysMmbId: CONDITIONAL
+IntrmyAgt3MmbId: MANDATORY
+IntrmyAgt3AcctId: MANDATORY
+IntrmyAgt3AcctIBAN: CONDITIONAL
+IntrmyAgt3AcctOthr: CONDITIONAL
+IntrmyAgt3AcctOthrId: MANDATORY
+
+UltmtDbtrNm: MANDATORY
+UltmtDbtrPstlAdrStrtNm: MANDATORY
+UltmtDbtrPstlAdrPstCd: MANDATORY
+UltmtDbtrPstlAdrTwnNm: MANDATORY
+UltmtDbtrPstlAdrCtrySubDvsn: MANDATORY
+UltmtDbtrPstlAdrCtry: MANDATORY
+UltmtDbtrOrgIdOthrId: MANDATORY
+UltmtDbtrOrgIdOthrSchmeNmPrtry: OPTIONAL
+UltmtDbtrPrvtIdDtAndPlcOfBirthBirthDt: MANDATORY
+UltmtDbtrPrvtIdDtAndPlcOfBirthCityOfBirth: MANDATORY
+UltmtDbtrPrvtIdDtAndPlcOfBirthCtryOfBirth: MANDATORY
+UltmtDbtrPrvtIdOthrId: MANDATORY
+UltmtDbtrPrvtIdOthrSchmeNmPrtry: OPTIONAL
+
+DbtrPstlAdrStrtNm: MANDATORY
+DbtrPstlAdrPstCd: MANDATORY
+DbtrPstlAdrTwnNm: MANDATORY
+DbtrPstlAdrCtrySubDvsn: MANDATORY
+DbtrPstlAdrCtry: MANDATORY
+DbtrIdOrgIdLEI: MANDATORY
+DbtrIdPrvtIdDtAndPlcOfBirthBirthDt: MANDATORY
+DbtrIdPrvtIdDtAndPlcOfBirthCityOfBirth: MANDATORY
+DbtrIdPrvtIdDtAndPlcOfBirthCtryOfBirth: MANDATORY
+DbtrAcctIdOthrId: MANDATORY
+
+CdtrPstlAdrStrtNm: MANDATORY
+CdtrPstlAdrPstCd: MANDATORY
+CdtrPstlAdrTwnNm: MANDATORY
+CdtrPstlAdrCtrySubDvsn: MANDATORY
+CdtrPstlAdrCtry: MANDATORY
+CdtrIdOrgIdLEI: MANDATORY
+CdtrIdPrvtIdDtAndPlcOfBirthBirthDt: MANDATORY
+CdtrIdPrvtIdDtAndPlcOfBirthCityOfBirth: MANDATORY
+CdtrIdPrvtIdDtAndPlcOfBirthCtryOfBirth: MANDATORY
+CdtrAcctIdOthrId: MANDATORY
+CdtrAcctPrxyId: MANDATORY
+
+InstrForCdtrAgtCd: MANDATORY
+InstrForCdtrAgtInstrInf: MANDATORY
+
+RltdRmtInfRmtLctnDtlsMtd: MANDATORY
+RfrdDocInfTpCdOrPrtry: MANDATORY
+RfrdDocInfNb: MANDATORY
+DscntApldAmtTp: MANDATORY
+DscntApldAmtTpPrtry: MANDATORY
+DscntApldAmtAmt: MANDATORY
+DscntApldAmtCcy: MANDATORY
+
+InvcrId: MANDATORY
+InvcrIdOrgId: MANDATORY
+InvcrIdOrgIdOthr: MANDATORY
+InvcrIdOrgIdOthrId: MANDATORY
+
+InvceeId: MANDATORY
+InvceeIdOrgId: MANDATORY
+InvceeIdOrgIdOthr: MANDATORY
+InvceeIdOrgIdOthrId: MANDATORY
+
+# ===== OPTIONAL FIELDS (56) =====
+
+UETR: OPTIONAL
+ClrSysRef: OPTIONAL
+
+# Previous Instructing Agent (parent is optional)
+PrvsInstgAgt1: OPTIONAL
+PrvsInstgAgt1Acct: OPTIONAL
+PrvsInstgAgt2: OPTIONAL
+PrvsInstgAgt2Acct: OPTIONAL
+PrvsInstgAgt3: OPTIONAL
+PrvsInstgAgt3Acct: OPTIONAL
+
+# Intermediary Agent (parent is optional)
+IntrmyAgt1: OPTIONAL
+IntrmyAgt1Acct: OPTIONAL
+IntrmyAgt2: OPTIONAL
+IntrmyAgt2Acct: OPTIONAL
+IntrmyAgt3: OPTIONAL
+IntrmyAgt3Acct: OPTIONAL
+
+# Postal Address optional fields
+UltmtDbtrPstlAdrBldgNb: OPTIONAL
+UltmtDbtrPstlAdrAdrLine: OPTIONAL
+UltmtDbtrOrgIdAnyBIC: OPTIONAL
+UltmtDbtrOrgIdOthrSchmeNm: OPTIONAL
+UltmtDbtrPrvtIdDtAndPlcOfBirth: OPTIONAL
+UltmtDbtrPrvtIdOthr: OPTIONAL
+UltmtDbtrPrvtIdOthrSchmeNm: OPTIONAL
+
+DbtrPstlAdrBldgNb: OPTIONAL
+DbtrPstlAdrAdrLine: OPTIONAL
+DbtrAcctNm: OPTIONAL
+
+CdtrPstlAdr: OPTIONAL
+CdtrPstlAdrBldgNb: OPTIONAL
+CdtrPstlAdrAdrLine: OPTIONAL
+
+UltmtCdtrPstlAdrBldgNb: OPTIONAL
+UltmtCdtrPstlAdrAdrLine: OPTIONAL
+UltmtCdtrIdOrgIdAnyBIC: OPTIONAL
+UltmtCdtrIdOrgIdOthrSchmeNm: OPTIONAL
+UltmtCdtrIdPrvtIdDtAndPlcOfBirth: OPTIONAL
+UltmtCdtrIdPrvtIdOthr: OPTIONAL
+UltmtCdtrIdPrvtIdOthrSchmeNmPrtry: OPTIONAL
+
+Purp: MANDATORY
+
+RmtInf: OPTIONAL
+InitgPtyId: CONDITIONAL
+Ustrd: OPTIONAL
+Strd: MANDATORY
+RfrdDocInf: OPTIONAL
+RfrdDocInfTp: CONDITIONAL
+RfrdDocInfRltdDt: CONDITIONAL
+RfrdDocAmt: OPTIONAL
+DscntApldAmt: OPTIONAL
+
+Invcr: CONDITIONAL
+Invcee: CONDITIONAL
+
+RltdRmtInf: OPTIONAL
+RltdRmtInfRmtLctnDtls: OPTIONAL
+
+BICFI: OPTIONAL
+IBAN: CONDITIONAL
+Othr: MANDATORY
+OthrId: CONDITIONAL
+
+# ===== CONDITIONAL FIELDS (62) =====
+
+# Ultimate Debtor (conditional - when present, certain children are mandatory)
+UltmtDbtr: CONDITIONAL
+UltmtDbtrPstlAdr: CONDITIONAL
+UltmtDbtrId: CONDITIONAL
+UltmtDbtrOrgId: CONDITIONAL
+UltmtDbtrOrgIdLEI: MANDATORY
+UltmtDbtrOrgIdOthr: MANDATORY
+UltmtDbtrPrvtId: CONDITIONAL
+
+# Debtor (conditional fields)
+DbtrPstlAdr: CONDITIONAL
+DbtrId: CONDITIONAL
+DbtrIdOrgId: MANDATORY
+DbtrIdPrvtId: MANDATORY
+DbtrIdPrvtIdDtAndPlcOfBirth: MANDATORY
+DbtrAcctIdOthr: CONDITIONAL
+
+# Creditor (conditional fields)
+CdtrId: CONDITIONAL
+CdtrIdOrgId: MANDATORY
+CdtrIdPrvtId: MANDATORY
+CdtrIdPrvtIdDtAndPlcOfBirth: MANDATORY
+CdtrAcctIdOthr: CONDITIONAL
+CdtrAcctPrxy: CONDITIONAL
+
+# Ultimate Creditor (conditional - when present, certain children are mandatory)
+UltmtCdtr: CONDITIONAL
+UltmtCdtrNm: CONDITIONAL
+UltmtCdtrPstlAdr: CONDITIONAL
+UltmtCdtrPstlAdrStrtNm: MANDATORY
+UltmtCdtrPstlAdrPstCd: MANDATORY
+UltmtCdtrPstlAdrTwnNm: MANDATORY
+UltmtCdtrPstlAdrCtrySubDvsn: MANDATORY
+UltmtCdtrPstlAdrCtry: MANDATORY
+UltmtCdtrId: CONDITIONAL
+UltmtCdtrIdOrgId: CONDITIONAL
+UltmtCdtrIdOrgIdLEI: CONDITIONAL
+UltmtCdtrIdOrgIdOthr: CONDITIONAL
+UltmtCdtrIdOrgIdOthrId: MANDATORY
+UltmtCdtrIdOrgIdOthrSchmeNmPrtry: OPTIONAL
+UltmtCdtrIdPrvtId: CONDITIONAL
+UltmtCdtrIdPrvtIdDtAndPlcOfBirthBirthDt: MANDATORY
+UltmtCdtrIdPrvtIdDtAndPlcOfBirthCityOfBirth: MANDATORY
+UltmtCdtrIdPrvtIdDtAndPlcOfBirthCtryOfBirth: MANDATORY
+UltmtCdtrIdPrvtIdOthrId: MANDATORY
+UltmtCdtrIdPrvtIdOthrSchmeNmPrtry: OPTIONAL
+
+# Instruction For Creditor Agent (conditional)
+InstrForCdtrAgt: OPTIONAL
+
+# Purpose (conditional)
+PurpCd: OPTIONAL
+PurpPrtry: CONDITIONAL
+
+# Related Remittance Info (conditional)
+RltdRmtInfRmtId: CONDITIONAL
+RltdRmtInfRmtLctnDtlsElctrncAdr: CONDITIONAL
+
+# Referred Document Info (conditional)
+RfrdDocInfTpCd: CONDITIONAL
+RfrdDocInfTpPrtry: CONDITIONAL
+
+# Choice elements (conditional - one must be present)
+PrvsInstgAgt1AcctOthr: CONDITIONAL
+PrvsInstgAgt2AcctOthr: CONDITIONAL
+PrvsInstgAgt3AcctOthr: CONDITIONAL
+IntrmyAgt1AcctOthr: CONDITIONAL
+IntrmyAgt2AcctOthr: CONDITIONAL
+IntrmyAgt3AcctOthr: CONDITIONAL
+DbtrAgtAcctIdOthr: CONDITIONAL
+CdtrAgtAcctIdOthr: CONDITIONAL

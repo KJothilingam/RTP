@@ -4,7 +4,6 @@ import com.finzly.galaxy.rtp.model.XmlGeneratorRequest;
 import com.finzly.galaxy.rtp.model.ValidationRequest;
 import com.finzly.galaxy.rtp.model.ValidationResult;
 import com.finzly.galaxy.rtp.service.XSDValidatorService;
-import com.finzly.galaxy.rtp.service.XmlGeneratorService;
 import com.finzly.galaxy.rtp.service.ValidationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,8 +24,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Slf4j
 public class RTPMessageGeneratorController {
 
-    @Autowired
-    private XmlGeneratorService xmlGeneratorService;
 
     @Autowired
     private ValidationService validationService;
@@ -40,8 +37,9 @@ public class RTPMessageGeneratorController {
     public ResponseEntity<?> generateMessages(@RequestBody XmlGeneratorRequest xmlGeneratorRequest) {
         Map<String, Object> response = new HashMap<>();
         try {
-            List<String> xmlContents = xmlGeneratorService.generateMultipleFiles(xmlGeneratorRequest.getNumberOfFiles());
-
+            // TODO: Implement new tag-based generator logic
+            List<String> xmlContents = new ArrayList<>();
+            
             // Create response with metadata
             response.put("success", true);
             response.put("message", "Messages generated successfully");

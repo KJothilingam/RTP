@@ -151,4 +151,38 @@ public class ValidationResult {
         
         return summary.toString();
     }
+    
+    /**
+     * Static factory method to create a valid ValidationResult
+     * @return ValidationResult with valid=true
+     */
+    public static ValidationResult valid() {
+        return new ValidationResult(true);
+    }
+    
+    /**
+     * Static factory method to create an invalid ValidationResult with error message and code
+     * @param message Error message
+     * @param code Error code
+     * @return ValidationResult with valid=false and error added
+     */
+    public static ValidationResult invalid(String message, String code) {
+        ValidationResult result = new ValidationResult(false);
+        ValidationError error = new ValidationError();
+        error.setMessage(message);
+        error.setCode(code);
+        result.addError(error);
+        return result;
+    }
+    
+    /**
+     * Static factory method to create an invalid ValidationResult with error message
+     * @param message Error message
+     * @return ValidationResult with valid=false and error added
+     */
+    public static ValidationResult invalid(String message) {
+        ValidationResult result = new ValidationResult(false);
+        result.addError(message);
+        return result;
+    }
 }

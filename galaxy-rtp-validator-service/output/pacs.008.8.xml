@@ -2,11 +2,11 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>MSG674199008</MsgId>
-            <CreDtTm>2025-09-22T10:12:34.1991279</CreDtTm>
+            <MsgId>MSG460006008</MsgId>
+            <CreDtTm>2025-10-03T15:52:20.0064233</CreDtTm>
             <NbOfTxs>1</NbOfTxs>
             <TtlIntrBkSttlmAmt Ccy="USD">1000008.00</TtlIntrBkSttlmAmt>
-            <IntrBkSttlmDt>2025-09-30</IntrBkSttlmDt>
+            <IntrBkSttlmDt>2025-10-11</IntrBkSttlmDt>
             <SttlmInf>
                 <SttlmMtd>CLRG</SttlmMtd>
                 <ClrSys>
@@ -16,9 +16,9 @@
         </GrpHdr>
         <CdtTrfTxInf>
             <PmtId>
-                <InstrId>INSTR674199008</InstrId>
-                <EndToEndId>E2E674200008</EndToEndId>
-                <TxId>TX674200008</TxId>
+                <InstrId>INSTR460006008</InstrId>
+                <EndToEndId>E2E460006008</EndToEndId>
+                <TxId>TX460006008</TxId>
             </PmtId>
             <PmtTpInf>
                 <SvcLvl>
@@ -35,12 +35,12 @@
             <ChrgBr>SLEV</ChrgBr>
             <InstgAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstgAgtBICFI_1758515674200</BICFI>
+                    <BICFI>DEFAULT_InstgAgtBICFI_1759486460007</BICFI>
                 </FinInstnId>
             </InstgAgt>
             <InstdAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstdAgtBICFI_1758515674200</BICFI>
+                    <BICFI>DEFAULT_InstdAgtBICFI_1759486460007</BICFI>
                 </FinInstnId>
             </InstdAgt>
             <Dbtr>
@@ -48,7 +48,7 @@
             </Dbtr>
             <DbtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_DbtrAcctIban_1758515674200</IBAN>
+                    <IBAN>DEFAULT_DbtrAcctIban_1759486460007</IBAN>
                 </Id>
                 <Nm>James Martinez Account</Nm>
             </DbtrAcct>
@@ -67,7 +67,7 @@
             </Cdtr>
             <CdtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_CdtrAcctIban_1758515674200</IBAN>
+                    <IBAN>DEFAULT_CdtrAcctIban_1759486460008</IBAN>
                 </Id>
                 <Nm>James Martinez Account</Nm>
             </CdtrAcct>

@@ -1,79 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { environment } from '../../../environments/environment';
+import { RtpService, TagInfo, TagBasedGenerateRequest, TagBasedResponse, TagRegistryResponse } from '../../services/rtp.service';
 
-interface FieldDefinition {
-  name: string;
-  fieldName: string;
-  xpath: string;
-  type: 'MANDATORY' | 'OPTIONAL' | 'CONDITIONAL';
-  fieldType: 'MANDATORY' | 'OPTIONAL' | 'CONDITIONAL';
-  dataType: string;
-  maxLength?: number;
-  minLength?: number;
-  pattern?: string;
-  allowedValues?: string[];
-  defaultValue?: string;
+interface TagCombination {
   description: string;
-  category: string;
-}
-
-interface FieldCategory {
-  [key: string]: FieldDefinition[];
-}
-
-interface GenerationRequest {
-  selectedFields: string[];
-  numberOfMessages: number;
-  includeOptionalFields: boolean;
-  includeConditionalFields: boolean;
-  maxComplexity: number;
-  outputDirectory: string;
-}
-
-interface GenerationResponse {
-  success: boolean;
-  errorMessage?: string;
-  totalMessages: number;
-  filePaths: string[];
-  generatedMessages?: GeneratedMessage[];
-  statistics: GenerationStatistics;
-}
-
-interface GeneratedMessage {
-  messageIndex: number;
-  combination: FieldCombination;
-  document: any;
-  xmlContent: string;
-  valid: boolean;
-  validationErrors: string[];
-  generatedAt: Date;
-}
-
-interface GenerationStatistics {
-  totalMessages: number;
-  validMessages: number;
-  invalidMessages: number;
-  fieldUsageStatistics: { [key: string]: number };
-  minComplexity: number;
-  maxComplexity: number;
-  avgComplexity: number;
-  totalCombinations: number;
-}
-
-interface FieldCombination {
-  combinationId: string;
-  includedFields?: string[];
-  excludedFields?: string[];
-  description: string;
-  valid: boolean;
+  includedFields: string[];
   complexityScore: number;
-  priority: number;
-  fieldValues: any;
-  validationErrors: string[];
   tags: string[];
+}
+
+interface GenerationSettings {
+  numberOfMessages: number;
+  maxCombinations: number;
+  includeMandatory: boolean;
 }
 
 @Component({
@@ -85,273 +25,322 @@ interface FieldCombination {
 })
 export class AdvancedGeneratorComponent implements OnInit {
   
-  // Field management
-  allFields: FieldDefinition[] = [];
-  fieldsByCategory: FieldCategory = {};
-  selectedFields: Set<string> = new Set();
-  mandatoryFields: Set<string> = new Set();
-  optionalFields: Set<string> = new Set();
-  conditionalFields: Set<string> = new Set();
+  // Step-by-step wizard
+  currentStep: number = 1;
+  steps = [
+    { title: 'Select Tags', description: 'Choose message components' },
+    { title: 'Configure', description: 'Set generation parameters' },
+    { title: 'Preview', description: 'Review and generate' },
+    { title: 'Results', description: 'View and download' }
+  ];
+  
+  // Tag management
+  allTags: TagInfo[] = [];
+  selectedTags: Set<string> = new Set();
+  mandatoryTags: Set<string> = new Set();
+  optionalTags: Set<string> = new Set();
+  conditionalTags: Set<string> = new Set();
+  categories: string[] = [];
+  
+  // Search and filtering
+  searchQuery: string = '';
+  selectedCategory: string = 'all';
+  filteredTags: TagInfo[] = [];
   
   // Generation settings
-  generationSettings = {
+  generationSettings: GenerationSettings = {
     numberOfMessages: 10,
     maxCombinations: 50,
     includeMandatory: true
   };
-  numberOfMessages: number = 10;
-  includeOptionalFields: boolean = true;
-  includeConditionalFields: boolean = true;
-  maxComplexity: number = 50;
-  outputDirectory: string = 'output';
   
   // UI state
   loading: boolean = false;
-  generating: boolean = false;
   isLoading: boolean = false;
-  showFieldDetails: boolean = false;
-  selectedCategory: string = 'all';
   
   // Results
-  generationResult: GenerationResponse | null = null;
-  previewCombinationsList: FieldCombination[] = [];
-  validationErrors: string[] = [];
-  validationWarnings: string[] = [];
+  generationResult: TagBasedResponse | null = null;
+  previewCombinationsList: TagCombination[] = [];
   
   // Message viewing
   selectedMessageIndex: number = 0;
+  currentMessageIndex: number = 0;
   
   // Statistics
-  fieldStats = {
+  tagStats = {
     total: 0,
     mandatory: 0,
     optional: 0,
     conditional: 0
   };
   
-  constructor(private http: HttpClient) {}
+  constructor(private rtpService: RtpService) {}
   
   ngOnInit(): void {
-    this.loadFieldDefinitions();
+    this.loadTagRegistry();
+  }
+
+  // Step navigation methods
+  nextStep(): void {
+    if (this.currentStep < 4) {
+      this.currentStep++;
+    }
+  }
+
+  previousStep(): void {
+    if (this.currentStep > 1) {
+      this.currentStep--;
+    }
+  }
+
+  getStepTitle(): string {
+    return this.steps[this.currentStep - 1]?.title || '';
+  }
+
+  getStepClass(stepNumber: number): string {
+    if (stepNumber < this.currentStep) {
+      return 'bg-green-500 text-white';
+    } else if (stepNumber === this.currentStep) {
+      return 'bg-blue-500 text-white';
+    } else {
+      return 'bg-slate-200 text-slate-600';
+    }
   }
   
   /**
-   * Load all field definitions from the backend
+   * Load tag registry from the backend
    */
-  loadFieldDefinitions(): void {
+  loadTagRegistry(): void {
     this.loading = true;
     
-    this.http.get<any>(`${environment.apiUrl}/api/advanced-generator/fields`)
-      .subscribe({
-        next: (response) => {
-          if (response.success) {
-            this.fieldsByCategory = response.fieldsByCategory;
-            this.allFields = Object.values(response.allFields);
-            
-            // Categorize fields
-            this.categorizeFields();
-            
-            // Set statistics
-            this.fieldStats = {
-              total: response.totalFields,
-              mandatory: response.mandatoryFields,
-              optional: response.optionalFields,
-              conditional: response.conditionalFields
-            };
-            
-            // Auto-select mandatory fields
-            this.autoSelectMandatoryFields();
-            
-            console.log('Field definitions loaded:', this.allFields.length);
-          } else {
-            console.error('Error loading field definitions:', response.errorMessage);
-          }
-          this.loading = false;
-        },
-        error: (error) => {
-          console.error('Error loading field definitions:', error);
-          this.loading = false;
+    this.rtpService.getTagRegistry().subscribe({
+      next: (response: TagRegistryResponse) => {
+        if (response.success) {
+          this.allTags = response.tags;
+          this.categories = response.categories;
+          
+          // Categorize tags
+          this.categorizeTags();
+          
+          // Set statistics
+          this.tagStats = {
+            total: response.statistics.totalTags,
+            mandatory: response.statistics.mandatoryTags,
+            optional: response.statistics.optionalTags,
+            conditional: response.statistics.conditionalTags
+          };
+          
+          // Auto-select mandatory tags
+          this.autoSelectMandatoryTags();
+          
+          // Initialize filtered tags
+          this.filteredTags = this.allTags;
+          this.filterTags(); // Apply initial filtering
+          
+          console.log('Tag registry loaded:', this.allTags.length);
+        } else {
+          console.error('Error loading tag registry');
         }
-      });
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error('Error loading tag registry:', error);
+        this.loading = false;
+      }
+    });
   }
   
   /**
-   * Categorize fields by type
+   * Categorize tags by type
    */
-  categorizeFields(): void {
-    this.mandatoryFields.clear();
-    this.optionalFields.clear();
-    this.conditionalFields.clear();
+  categorizeTags(): void {
+    this.mandatoryTags.clear();
+    this.optionalTags.clear();
+    this.conditionalTags.clear();
     
-    this.allFields.forEach(field => {
-      switch (field.type || field.fieldType) {
+    this.allTags.forEach(tag => {
+      switch (tag.type) {
         case 'MANDATORY':
-          this.mandatoryFields.add(field.name || field.fieldName);
+          this.mandatoryTags.add(tag.name);
           break;
         case 'OPTIONAL':
-          this.optionalFields.add(field.name || field.fieldName);
+          this.optionalTags.add(tag.name);
           break;
         case 'CONDITIONAL':
-          this.conditionalFields.add(field.name || field.fieldName);
+          this.conditionalTags.add(tag.name);
           break;
       }
     });
   }
   
   /**
-   * Auto-select all mandatory fields
+   * Auto-select all mandatory tags
    */
-  autoSelectMandatoryFields(): void {
-    this.mandatoryFields.forEach(fieldName => {
-      this.selectedFields.add(fieldName);
+  autoSelectMandatoryTags(): void {
+    this.mandatoryTags.forEach(tagName => {
+      this.selectedTags.add(tagName);
     });
   }
   
   /**
-   * Toggle field selection
+   * Toggle tag selection
    */
-  toggleFieldSelection(fieldName: string): void {
-    if (this.mandatoryFields.has(fieldName)) {
-      // Mandatory fields cannot be deselected
+  toggleTagSelection(tag: TagInfo): void {
+    if (tag.type === 'MANDATORY') {
+      // Mandatory tags cannot be deselected
       return;
     }
     
-    if (this.selectedFields.has(fieldName)) {
-      this.selectedFields.delete(fieldName);
+    if (this.selectedTags.has(tag.name)) {
+      this.selectedTags.delete(tag.name);
     } else {
-      this.selectedFields.add(fieldName);
+      this.selectedTags.add(tag.name);
     }
-    
-    this.validateFieldSelection();
   }
   
   /**
-   * Select all fields in a category
+   * Check if tag is selected
    */
-  selectCategoryFields(category: string): void {
+  isTagSelected(tag: TagInfo): boolean {
+    return this.selectedTags.has(tag.name);
+  }
+  
+  /**
+   * Search functionality
+   */
+  onSearchChange(): void {
+    this.filterTags();
+  }
+  
+  /**
+   * Filter tags based on search and category
+   */
+  filterTags(): void {
+    let filtered = this.allTags;
+    
+    // Filter by search query
+    if (this.searchQuery.trim()) {
+      const query = this.searchQuery.toLowerCase();
+      filtered = filtered.filter(tag => 
+        tag.name.toLowerCase().includes(query) ||
+        tag.description.toLowerCase().includes(query) ||
+        tag.category.toLowerCase().includes(query)
+      );
+    }
+    
+    // Filter by category
+    if (this.selectedCategory !== 'all') {
+      const beforeCount = filtered.length;
+      filtered = filtered.filter(tag => tag.category === this.selectedCategory);
+      console.log(`Filtering by category '${this.selectedCategory}': ${beforeCount} -> ${filtered.length} tags`);
+    }
+    
+    this.filteredTags = filtered;
+  }
+
+  /**
+   * Handle category selection change
+   */
+  onCategoryChange(category: string): void {
+    this.selectedCategory = category;
+    this.filterTags();
+    console.log(`Category changed to: ${category}, filtered tags count: ${this.filteredTags.length}`);
+  }
+  
+  /**
+   * Get filtered tags for display
+   */
+  getFilteredTags(): TagInfo[] {
+    return this.filteredTags;
+  }
+  
+  /**
+   * Get category names
+   */
+  getCategoryNames(): string[] {
+    return ['all', ...this.categories];
+  }
+
+  getCategoryCount(category: string): number {
     if (category === 'all') {
-      this.allFields.forEach(field => {
-        this.selectedFields.add(field.name || field.fieldName);
-      });
-    } else {
-      const categoryFields = this.fieldsByCategory[category] || [];
-      categoryFields.forEach(field => {
-        this.selectedFields.add(field.name || field.fieldName);
-      });
+      return this.allTags.length;
     }
-    
-    this.validateFieldSelection();
+    return this.allTags.filter(tag => tag.category === category).length;
   }
   
   /**
-   * Deselect all fields in a category
+   * Select all tags
    */
-  deselectCategoryFields(category: string): void {
-    if (category === 'all') {
-      this.selectedFields.clear();
-      this.autoSelectMandatoryFields();
-    } else {
-      const categoryFields = this.fieldsByCategory[category] || [];
-      categoryFields.forEach(field => {
-        const fieldName = field.name || field.fieldName;
-        if (!this.mandatoryFields.has(fieldName)) {
-          this.selectedFields.delete(fieldName);
-        }
-      });
-    }
-    
-    this.validateFieldSelection();
+  selectAllTags(): void {
+    this.allTags.forEach(tag => {
+      this.selectedTags.add(tag.name);
+    });
   }
   
   /**
-   * Validate field selection
+   * Clear all selections (except mandatory)
    */
-  validateFieldSelection(): void {
-    const request = {
-      selectedFields: Array.from(this.selectedFields)
-    };
-    
-    this.http.post<any>(`${environment.apiUrl}/api/advanced-generator/validate-selection`, request)
-      .subscribe({
-        next: (response) => {
-          this.validationErrors = response.errors || [];
-          this.validationWarnings = response.warnings || [];
-        },
-        error: (error) => {
-          console.error('Error validating field selection:', error);
-        }
-      });
+  clearSelection(): void {
+    this.selectedTags.clear();
+    this.autoSelectMandatoryTags();
   }
   
   /**
-   * Preview field combinations
+   * Preview tag combinations
    */
   previewCombinations(): void {
     const request = {
-      selectedFields: Array.from(this.selectedFields),
-      maxCombinations: 50
+      selectedTags: Array.from(this.selectedTags)
     };
     
-    // Use real backend API for preview combinations
-    
-    this.http.post<any>(`${environment.apiUrl}/api/advanced-generator/combinations/preview`, request)
-      .subscribe({
-        next: (response) => {
-          if (response.success) {
-            this.previewCombinationsList = response.previewCombinations || [];
-            console.log('Preview combinations loaded:', this.previewCombinationsList.length);
-          } else {
-            console.error('Error loading preview combinations:', response.errorMessage);
-          }
-        },
-        error: (error) => {
-          console.error('Error loading preview combinations:', error);
+    this.rtpService.previewTagCombinations(request).subscribe({
+      next: (response) => {
+        if (response.success) {
+          // Ensure each combination has a tags property
+          this.previewCombinationsList = (response.combinations || []).map(combo => ({
+            ...combo,
+            tags: combo.tags || combo.includedFields || []
+          }));
+          console.log('Preview combinations loaded:', this.previewCombinationsList.length);
+        } else {
+          console.error('Error loading preview combinations');
         }
-      });
+      },
+      error: (error) => {
+        console.error('Error loading preview combinations:', error);
+      }
+    });
   }
   
   /**
    * Generate messages
    */
   generateMessages(): void {
-    if (this.validationErrors.length > 0) {
-      alert('Please fix validation errors before generating messages');
-      return;
-    }
-    
-    this.generating = true;
     this.isLoading = true;
     
-    // Use real backend API for message generation
-    
-    const request: GenerationRequest = {
-      selectedFields: Array.from(this.selectedFields),
-      numberOfMessages: this.numberOfMessages,
-      includeOptionalFields: this.includeOptionalFields,
-      includeConditionalFields: this.includeConditionalFields,
-      maxComplexity: this.maxComplexity,
-      outputDirectory: this.outputDirectory
+    const request: TagBasedGenerateRequest = {
+      numberOfFiles: this.generationSettings.numberOfMessages,
+      messageType: 'PACS.008',
+      selectedTags: Array.from(this.selectedTags),
+      generationSettings: this.generationSettings
     };
     
-    this.http.post<GenerationResponse>(`${environment.apiUrl}/api/advanced-generator/generate`, request)
-      .subscribe({
-        next: (response) => {
-          this.generationResult = response;
-          this.generating = false;
-          this.isLoading = false;
-          
-          if (response.success) {
-            console.log('Messages generated successfully:', response.totalMessages);
-          } else {
-            console.error('Error generating messages:', response.errorMessage);
-          }
-        },
-        error: (error) => {
-          console.error('Error generating messages:', error);
-          this.generating = false;
-          this.isLoading = false;
+    this.rtpService.generateTagBasedMessages(request).subscribe({
+      next: (response: TagBasedResponse) => {
+        this.generationResult = response;
+        this.isLoading = false;
+        
+        if (response.success) {
+          console.log('Messages generated successfully:', response.totalMessages);
+        } else {
+          console.error('Error generating messages:', response.errorMessage);
         }
-      });
+      },
+      error: (error) => {
+        console.error('Error generating messages:', error);
+        this.isLoading = false;
+      }
+    });
   }
   
   /**
@@ -362,145 +351,42 @@ export class AdvancedGeneratorComponent implements OnInit {
       return;
     }
     
-    // Use real backend API for file download
-    this.generationResult.filePaths.forEach((filePath, index) => {
-      const link = document.createElement('a');
-      link.href = `${environment.apiUrl}/api/files/${filePath}`;
-      link.download = `pacs.008.${index + 1}.xml`;
-      link.click();
+    this.rtpService.downloadGeneratedFiles(this.generationResult.filePaths).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'generated-messages.zip';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      },
+      error: (error) => {
+        console.error('Error downloading files:', error);
+      }
     });
-    
-    console.log('Files downloaded:', this.generationResult.filePaths.length);
-  }
-  
-  /**
-   * Get field type badge class
-   */
-  getFieldTypeClass(fieldType: string): string {
-    switch (fieldType) {
-      case 'MANDATORY':
-        return 'badge-danger';
-      case 'OPTIONAL':
-        return 'badge-primary';
-      case 'CONDITIONAL':
-        return 'badge-warning';
-      default:
-        return 'badge-secondary';
-    }
-  }
-  
-  /**
-   * Get field type display name
-   */
-  getFieldTypeDisplay(fieldType: string): string {
-    switch (fieldType) {
-      case 'MANDATORY':
-        return 'M';
-      case 'OPTIONAL':
-        return 'O';
-      case 'CONDITIONAL':
-        return 'C';
-      default:
-        return '?';
-    }
-  }
-  
-  /**
-   * Check if field is selected
-   */
-  isFieldSelected(fieldName: string): boolean {
-    return this.selectedFields.has(fieldName);
-  }
-  
-  /**
-   * Check if field is mandatory
-   */
-  isFieldMandatory(fieldName: string): boolean {
-    return this.mandatoryFields.has(fieldName);
-  }
-  
-  /**
-   * Get fields for current category
-   */
-  getCurrentCategoryFields(): FieldDefinition[] {
-    if (this.selectedCategory === 'all') {
-      return this.allFields;
-    }
-    return this.fieldsByCategory[this.selectedCategory] || [];
-  }
-  
-  /**
-   * Get category names
-   */
-  getCategoryNames(): string[] {
-    return ['all', ...Object.keys(this.fieldsByCategory)];
-  }
-  
-  /**
-   * Get selected field count by type
-   */
-  getSelectedFieldCounts() {
-    return {
-      mandatory: Array.from(this.selectedFields).filter(f => this.mandatoryFields.has(f)).length,
-      optional: Array.from(this.selectedFields).filter(f => this.optionalFields.has(f)).length,
-      conditional: Array.from(this.selectedFields).filter(f => this.conditionalFields.has(f)).length,
-      total: this.selectedFields.size
-    };
   }
 
   /**
-   * Get mandatory field count
+   * Get mandatory tag count
    */
   getMandatoryCount(): number {
-    return this.mandatoryFields.size;
+    return this.mandatoryTags.size;
   }
 
   /**
-   * Get optional field count
+   * Get optional tag count
    */
   getOptionalCount(): number {
-    return this.optionalFields.size;
+    return this.optionalTags.size;
   }
 
   /**
-   * Get conditional field count
+   * Get conditional tag count
    */
   getConditionalCount(): number {
-    return this.conditionalFields.size;
-  }
-
-  /**
-   * Get filtered fields based on selected category
-   */
-  getFilteredFields(): FieldDefinition[] {
-    if (this.selectedCategory === 'all') {
-      return this.allFields;
-    }
-    return this.fieldsByCategory[this.selectedCategory] || [];
-  }
-
-  /**
-   * Toggle field selection (overloaded for FieldDefinition)
-   */
-  toggleFieldSelectionField(field: FieldDefinition): void {
-    this.toggleFieldSelection(field.name || field.fieldName);
-  }
-
-  /**
-   * Select all fields
-   */
-  selectAllFields(): void {
-    this.allFields.forEach(field => {
-      this.selectedFields.add(field.name || field.fieldName);
-    });
-  }
-
-  /**
-   * Clear all field selections (except mandatory)
-   */
-  clearSelection(): void {
-    this.selectedFields.clear();
-    this.autoSelectMandatoryFields();
+    return this.conditionalTags.size;
   }
 
   /**
@@ -510,11 +396,33 @@ export class AdvancedGeneratorComponent implements OnInit {
     return new Date().toLocaleString();
   }
 
-  getIncludedFields(combination: FieldCombination): string[] {
+  /**
+   * Get included fields for combination
+   */
+  getIncludedFields(combination: TagCombination): string[] {
     return combination.includedFields || [];
   }
 
-  getIncludedFieldsCount(combination: FieldCombination): number {
+  /**
+   * Get tag type CSS class
+   */
+  getTagTypeClass(tagType: string): string {
+    switch (tagType) {
+      case 'MANDATORY':
+        return 'bg-red-100 text-red-800';
+      case 'OPTIONAL':
+        return 'bg-blue-100 text-blue-800';
+      case 'CONDITIONAL':
+        return 'bg-yellow-100 text-yellow-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
+    }
+  }
+
+  /**
+   * Get included fields count for combination
+   */
+  getIncludedFieldsCount(combination: TagCombination): number {
     return combination.includedFields ? combination.includedFields.length : 0;
   }
 
@@ -522,15 +430,17 @@ export class AdvancedGeneratorComponent implements OnInit {
    * Message navigation methods
    */
   previousMessage(): void {
-    if (this.selectedMessageIndex > 0) {
-      this.selectedMessageIndex--;
+    if (this.currentMessageIndex > 0) {
+      this.currentMessageIndex--;
+      this.selectedMessageIndex = this.currentMessageIndex;
     }
   }
 
   nextMessage(): void {
     if (this.generationResult?.generatedMessages && 
-        this.selectedMessageIndex < this.generationResult.generatedMessages.length - 1) {
-      this.selectedMessageIndex++;
+        this.currentMessageIndex < this.generationResult.generatedMessages.length - 1) {
+      this.currentMessageIndex++;
+      this.selectedMessageIndex = this.currentMessageIndex;
     }
   }
 
@@ -540,7 +450,7 @@ export class AdvancedGeneratorComponent implements OnInit {
   getCurrentMessage(): any {
     if (this.generationResult?.generatedMessages && 
         this.generationResult.generatedMessages.length > 0) {
-      return this.generationResult.generatedMessages[this.selectedMessageIndex];
+      return this.generationResult.generatedMessages[this.currentMessageIndex];
     }
     return null;
   }
@@ -550,7 +460,7 @@ export class AdvancedGeneratorComponent implements OnInit {
    */
   getCurrentMessageXml(): string {
     const currentMessage = this.getCurrentMessage();
-    return currentMessage?.xmlContent || '';
+    return currentMessage?.xml || '';
   }
 
   /**
@@ -560,7 +470,6 @@ export class AdvancedGeneratorComponent implements OnInit {
     const xmlContent = this.getCurrentMessageXml();
     if (xmlContent) {
       navigator.clipboard.writeText(xmlContent).then(() => {
-        // You could add a toast notification here
         console.log('Message copied to clipboard');
       }).catch(err => {
         console.error('Failed to copy message: ', err);
@@ -569,16 +478,23 @@ export class AdvancedGeneratorComponent implements OnInit {
   }
 
   /**
+   * Copy to clipboard (alias for copyMessageToClipboard)
+   */
+  copyToClipboard(): void {
+    this.copyMessageToClipboard();
+  }
+
+  /**
    * Download current message
    */
   downloadCurrentMessage(): void {
     const currentMessage = this.getCurrentMessage();
-    if (currentMessage?.xmlContent) {
-      const blob = new Blob([currentMessage.xmlContent], { type: 'application/xml' });
+    if (currentMessage?.xml) {
+      const blob = new Blob([currentMessage.xml], { type: 'application/xml' });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `pacs.008.${this.selectedMessageIndex + 1}.xml`;
+      link.download = `pacs.008.${this.currentMessageIndex + 1}.xml`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -592,8 +508,8 @@ export class AdvancedGeneratorComponent implements OnInit {
   downloadAllMessages(): void {
     if (this.generationResult?.generatedMessages) {
       this.generationResult.generatedMessages.forEach((message, index) => {
-        if (message.xmlContent) {
-          const blob = new Blob([message.xmlContent], { type: 'application/xml' });
+        if (message.xml) {
+          const blob = new Blob([message.xml], { type: 'application/xml' });
           const url = window.URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.href = url;
@@ -605,6 +521,30 @@ export class AdvancedGeneratorComponent implements OnInit {
         }
       });
     }
+  }
+
+  /**
+   * Load preset configuration
+   */
+  loadPreset(): void {
+    // TODO: Implement preset loading functionality
+    console.log('Load preset functionality not implemented yet');
+  }
+
+  /**
+   * Clear form
+   */
+  clearForm(): void {
+    this.selectedTags.clear();
+    this.autoSelectMandatoryTags();
+    this.generationResult = null;
+    this.previewCombinationsList = [];
+    this.selectedMessageIndex = 0;
+    this.currentMessageIndex = 0;
+    this.searchQuery = '';
+    this.selectedCategory = 'all';
+    this.filteredTags = this.allTags;
+    this.filterTags(); // Apply filtering after reset
   }
 
 }

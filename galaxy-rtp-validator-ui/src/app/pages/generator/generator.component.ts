@@ -253,4 +253,34 @@ export class GeneratorComponent implements OnInit {
   getMessageIndex(displayIndex: number): number {
     return this.currentPage * this.messagesPerPage + displayIndex;
   }
+
+  loadPreset(): void {
+    // Reset form to default values
+    this.formData = {
+      messageType: 'pacs.008',
+      typeOfPayments: 'RTP',
+      numberOfFiles: 5,
+      optionalTags: 'Default'
+    };
+    this.isInputExceeded = false;
+    this.results = null;
+    this.selectedMessage = 0;
+    this.currentPage = 0;
+    this.toastr.info('Form reset to default values', 'Preset Loaded');
+  }
+
+  clearForm(): void {
+    // Clear all form data
+    this.formData = {
+      messageType: 'pacs.008',
+      typeOfPayments: 'RTP',
+      numberOfFiles: 1,
+      optionalTags: 'Default'
+    };
+    this.isInputExceeded = false;
+    this.results = null;
+    this.selectedMessage = 0;
+    this.currentPage = 0;
+    this.toastr.info('Form cleared', 'Form Cleared');
+  }
 }

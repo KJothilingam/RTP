@@ -2,11 +2,11 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>MSG674170007</MsgId>
-            <CreDtTm>2025-09-22T10:11:34.1707566</CreDtTm>
+            <MsgId>MSG459973007</MsgId>
+            <CreDtTm>2025-10-03T15:51:19.9733405</CreDtTm>
             <NbOfTxs>1</NbOfTxs>
             <TtlIntrBkSttlmAmt Ccy="USD">500007.00</TtlIntrBkSttlmAmt>
-            <IntrBkSttlmDt>2025-09-29</IntrBkSttlmDt>
+            <IntrBkSttlmDt>2025-10-10</IntrBkSttlmDt>
             <SttlmInf>
                 <SttlmMtd>CLRG</SttlmMtd>
                 <ClrSys>
@@ -16,9 +16,9 @@
         </GrpHdr>
         <CdtTrfTxInf>
             <PmtId>
-                <InstrId>INSTR674170007</InstrId>
-                <EndToEndId>E2E674170007</EndToEndId>
-                <TxId>TX674170007</TxId>
+                <InstrId>INSTR459973007</InstrId>
+                <EndToEndId>E2E459973007</EndToEndId>
+                <TxId>TX459973007</TxId>
             </PmtId>
             <PmtTpInf>
                 <SvcLvl>
@@ -35,12 +35,12 @@
             <ChrgBr>SLEV</ChrgBr>
             <InstgAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstgAgtBICFI_1758515674171</BICFI>
+                    <BICFI>DEFAULT_InstgAgtBICFI_1759486459973</BICFI>
                 </FinInstnId>
             </InstgAgt>
             <InstdAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstdAgtBICFI_1758515674173</BICFI>
+                    <BICFI>DEFAULT_InstdAgtBICFI_1759486459973</BICFI>
                 </FinInstnId>
             </InstdAgt>
             <Dbtr>
@@ -48,7 +48,7 @@
             </Dbtr>
             <DbtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_DbtrAcctIban_1758515674173</IBAN>
+                    <IBAN>DEFAULT_DbtrAcctIban_1759486459974</IBAN>
                 </Id>
                 <Nm>Lisa Garcia Account</Nm>
             </DbtrAcct>
@@ -67,7 +67,7 @@
             </Cdtr>
             <CdtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_CdtrAcctIban_1758515674173</IBAN>
+                    <IBAN>DEFAULT_CdtrAcctIban_1759486459974</IBAN>
                 </Id>
                 <Nm>Lisa Garcia Account</Nm>
             </CdtrAcct>
