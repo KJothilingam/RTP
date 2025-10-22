@@ -1,6 +1,7 @@
 package com.finzly.galaxy.rtp.generator;
 
 import com.finzly.galaxy.rtp.generator.tags.*;
+import com.finzly.galaxy.rtp.generator.dto.GeneratedMessage;
 import com.finzly.galaxy.rtp.model.*;
 import com.finzly.galaxy.rtp.util.XmlProcessor;
 import com.finzly.galaxy.rtp.validator.ValidationResult;
@@ -37,8 +38,14 @@ public class TagBasedMessageGenerator {
     @Autowired
     private Pacs008Helper pacs008Helper;
 
-    // @Autowired
-    // private HierarchicalFieldSelectionService hierarchicalSelectionService;
+    @Autowired
+    private EnhancedHierarchicalSelectionService hierarchicalSelectionService;
+
+    @Autowired
+    private CorrectedMessageGenerationService correctedGenerationService;
+
+    @Autowired
+    private ChoiceGroupPermutationGenerator permutationGenerator;
 
     /**
      * Generate a single PACS.008 message using tag-based approach.
@@ -80,17 +87,17 @@ public class TagBasedMessageGenerator {
             // Calculate combinations using formula 2^n (where n = number of selected tags)
             // This represents all possible combinations of the selected tags
             int numberOfTags = selectedTags.size();
-            
+
             if (numberOfTags == 0) {
                 return 1; // No tags selected, only one combination (empty)
             }
-            
+
             // Use 2^n formula for calculating all possible combinations
             int combinations = (int) Math.pow(2, numberOfTags);
-            
-            log.info("Calculated max combinations for {} selected tags: {} (2^{})", 
+
+            log.info("Calculated max combinations for {} selected tags: {} (2^{})",
                     numberOfTags, combinations, numberOfTags);
-            
+
             return combinations;
         } catch (Exception e) {
             log.error("Error calculating max combinations: {}", e.getMessage(), e);
@@ -137,37 +144,17 @@ public class TagBasedMessageGenerator {
 
     /**
      * Generate all possible combinations for selected tags considering choice
-     * elements.
+     * elements using the enhanced hierarchical selection service.
      * 
      * @param selectedTags Set of tag names to include
      * @return List of all possible tag combinations
      */
     private List<Set<String>> generateAllCombinations(Set<String> selectedTags) {
-        List<Set<String>> combinations = new ArrayList<>();
-        combinations.add(new HashSet<>(selectedTags)); // Start with base selection
+        // First, process field selection to include mandatory children
+        Set<String> processedTags = hierarchicalSelectionService.processFieldSelection(selectedTags);
 
-        // Define known choice groups and their permutations
-        Map<String, List<String>> choiceGroups = new HashMap<>();
-        choiceGroups.put("UltmtDbtr", List.of("OrgId", "PrvtId"));
-        choiceGroups.put("Dbtr", List.of("OrgId", "PrvtId"));
-        choiceGroups.put("Cdtr", List.of("OrgId", "PrvtId"));
-        choiceGroups.put("DbtrAgt", List.of("FinInstnId", "BrnchId"));
-        choiceGroups.put("CdtrAgt", List.of("FinInstnId", "BrnchId"));
-
-        // Find choice groups in selected tags
-        Map<String, List<String>> relevantChoiceGroups = new HashMap<>();
-        for (String tagName : selectedTags) {
-            if (choiceGroups.containsKey(tagName)) {
-                relevantChoiceGroups.put(tagName, choiceGroups.get(tagName));
-            }
-        }
-
-        if (relevantChoiceGroups.isEmpty()) {
-            return combinations; // No choice elements, return single combination
-        }
-
-        // Generate all permutations of choice groups
-        return generateChoicePermutations(combinations, relevantChoiceGroups);
+        // Then generate choice combinations for OR possibilities
+        return hierarchicalSelectionService.generateChoiceCombinations(processedTags);
     }
 
     /**
@@ -314,6 +301,52 @@ public class TagBasedMessageGenerator {
     }
 
     /**
+     * Generate multiple PACS.008 messages using corrected logic with unique
+     * permutations.
+     * 
+     * @param selectedTags     Set of tag names to include in the message
+     * @param numberOfMessages Number of messages to generate
+     * @return List of message data with XML content and permutation details
+     */
+    public List<Map<String, Object>> generateMultipleMessagesWithCorrectedLogic(Set<String> selectedTags,
+            int numberOfMessages) {
+        log.info("Generating {} messages using corrected logic with {} selected tags", numberOfMessages,
+                selectedTags.size());
+
+        try {
+            // Use the corrected generation service
+            List<GeneratedMessage> correctedMessages = correctedGenerationService.generateMessages(selectedTags, false,
+                    numberOfMessages);
+
+            // Convert to the expected format
+            List<Map<String, Object>> generatedMessages = new ArrayList<>();
+
+            for (int i = 0; i < Math.min(numberOfMessages, correctedMessages.size()); i++) {
+                GeneratedMessage correctedMessage = correctedMessages.get(i);
+
+                Map<String, Object> messageData = new HashMap<>();
+                messageData.put("xmlContent", correctedMessage.getXmlContent());
+                messageData.put("messageIndex", correctedMessage.getMessageIndex() + 1);
+                messageData.put("permutations", correctedMessage.getChoiceGroupSelections());
+                messageData.put("selectedTags", correctedMessage.getIncludedFields());
+                messageData.put("generatedAt", java.time.LocalDateTime.now().toString());
+
+                // Save to file
+                saveMessageToFile(correctedMessage.getXmlContent(), correctedMessage.getMessageIndex() + 1);
+
+                generatedMessages.add(messageData);
+            }
+
+            log.info("Successfully generated {} unique messages using corrected logic", generatedMessages.size());
+            return generatedMessages;
+
+        } catch (Exception e) {
+            log.error("Error generating messages with corrected logic: {}", e.getMessage(), e);
+            return new ArrayList<>();
+        }
+    }
+
+    /**
      * Generate a single message with permutation details.
      * 
      * @param selectedTags Set of tag names to include
@@ -413,7 +446,7 @@ public class TagBasedMessageGenerator {
         // Start with proper PACS.008 structure for CreditTransfer section
         content.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n");
         content.append("<Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08\">\n");
-        
+
         log.info("DEBUG: Starting to generate clean PACS.008 document format");
         content.append("    <FIToFICstmrCdtTrf>\n");
         content.append("        <GrpHdr>\n");
@@ -456,7 +489,7 @@ public class TagBasedMessageGenerator {
         content.append("</Document>");
 
         String result = content.toString();
-        log.info("DEBUG: Generated clean PACS.008 document (first 200 chars): {}", 
+        log.info("DEBUG: Generated clean PACS.008 document (first 200 chars): {}",
                 result.substring(0, Math.min(200, result.length())));
         return result;
     }
@@ -466,9 +499,9 @@ public class TagBasedMessageGenerator {
      */
     private boolean isGrpHdrTag(String tagName) {
         // Tags that belong to GrpHdr section
-        return tagName.equals("MsgId") || tagName.equals("CreDtTm") || tagName.equals("NbOfTxs") || 
-               tagName.equals("TtlIntrBkSttlmAmt") || tagName.equals("IntrBkSttlmDt") ||
-               tagName.equals("SttlmInf") || tagName.equals("InstgAgt") || tagName.equals("InstdAgt");
+        return tagName.equals("MsgId") || tagName.equals("CreDtTm") || tagName.equals("NbOfTxs") ||
+                tagName.equals("TtlIntrBkSttlmAmt") || tagName.equals("IntrBkSttlmDt") ||
+                tagName.equals("SttlmInf") || tagName.equals("InstgAgt") || tagName.equals("InstdAgt");
     }
 
     /**
@@ -477,9 +510,9 @@ public class TagBasedMessageGenerator {
     private boolean isCdtTrfTxInfTag(String tagName) {
         // Tags that belong to CdtTrfTxInf section
         return tagName.equals("PmtId") || tagName.equals("PmtTpInf") || tagName.equals("IntrBkSttlmAmt") ||
-               tagName.equals("ChrgBr") || tagName.equals("InstgAgt") || tagName.equals("InstdAgt") ||
-               tagName.equals("Dbtr") || tagName.equals("DbtrAcct") || tagName.equals("DbtrAgt") ||
-               tagName.equals("CdtrAgt") || tagName.equals("Cdtr") || tagName.equals("CdtrAcct");
+                tagName.equals("ChrgBr") || tagName.equals("InstgAgt") || tagName.equals("InstdAgt") ||
+                tagName.equals("Dbtr") || tagName.equals("DbtrAcct") || tagName.equals("DbtrAgt") ||
+                tagName.equals("CdtrAgt") || tagName.equals("Cdtr") || tagName.equals("CdtrAcct");
     }
 
     /**
@@ -574,10 +607,12 @@ public class TagBasedMessageGenerator {
     private void addRequiredGrpHdrElements(StringBuilder content, int messageIndex) {
         // Add required elements with default values if not already present
         if (!content.toString().contains("<MsgId>")) {
-            content.append("            <MsgId>MSG").append(messageIndex).append(System.currentTimeMillis()).append("</MsgId>\n");
+            content.append("            <MsgId>MSG").append(messageIndex).append(System.currentTimeMillis())
+                    .append("</MsgId>\n");
         }
         if (!content.toString().contains("<CreDtTm>")) {
-            content.append("            <CreDtTm>").append(java.time.LocalDateTime.now().toString()).append("</CreDtTm>\n");
+            content.append("            <CreDtTm>").append(java.time.LocalDateTime.now().toString())
+                    .append("</CreDtTm>\n");
         }
         if (!content.toString().contains("<NbOfTxs>")) {
             content.append("            <NbOfTxs>1</NbOfTxs>\n");
@@ -586,7 +621,8 @@ public class TagBasedMessageGenerator {
             content.append("            <TtlIntrBkSttlmAmt Ccy=\"USD\">100.00</TtlIntrBkSttlmAmt>\n");
         }
         if (!content.toString().contains("<IntrBkSttlmDt>")) {
-            content.append("            <IntrBkSttlmDt>").append(java.time.LocalDate.now().toString()).append("</IntrBkSttlmDt>\n");
+            content.append("            <IntrBkSttlmDt>").append(java.time.LocalDate.now().toString())
+                    .append("</IntrBkSttlmDt>\n");
         }
     }
 

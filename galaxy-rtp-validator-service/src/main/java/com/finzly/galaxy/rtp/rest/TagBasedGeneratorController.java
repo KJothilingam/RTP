@@ -2,7 +2,7 @@ package com.finzly.galaxy.rtp.rest;
 
 import com.finzly.galaxy.rtp.generator.TagBasedMessageGenerator;
 import com.finzly.galaxy.rtp.generator.TagRegistry;
-import com.finzly.galaxy.rtp.generator.HierarchicalFieldSelectionService;
+import com.finzly.galaxy.rtp.generator.EnhancedHierarchicalSelectionService;
 import com.finzly.galaxy.rtp.validator.ValidationResult;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,8 +33,8 @@ public class TagBasedGeneratorController {
     @Autowired
     private TagRegistry tagRegistry;
 
-    // @Autowired
-    // private HierarchicalFieldSelectionService hierarchicalSelectionService;
+    @Autowired
+    private EnhancedHierarchicalSelectionService hierarchicalSelectionService;
 
     /**
      * Get all available tags for message generation.
@@ -409,8 +409,9 @@ public class TagBasedGeneratorController {
                 return ResponseEntity.badRequest().body(errorResponse);
             }
 
+            // Use corrected logic for unique permutations
             List<Map<String, Object>> messageDataList = messageGenerator
-                    .generateMultipleMessagesWithPermutations(selectedTags, numberOfMessages);
+                    .generateMultipleMessagesWithCorrectedLogic(selectedTags, numberOfMessages);
 
             // Extract XML contents for backward compatibility
             List<String> xmlContents = messageDataList.stream()
@@ -486,23 +487,15 @@ public class TagBasedGeneratorController {
                 return ResponseEntity.badRequest().body(errorResponse);
             }
 
-            // TODO: Implement when HierarchicalFieldSelectionService is available
             // Process field selection with cascading mandatory fields
-            // Set<String> processedTags =
-            // hierarchicalSelectionService.processFieldSelection(selectedTags);
-            Set<String> processedTags = new HashSet<>(selectedTags);
+            Set<String> processedTags = hierarchicalSelectionService.processFieldSelection(selectedTags);
 
             // Get auto-selected fields
             Set<String> autoSelected = new HashSet<>(processedTags);
             autoSelected.removeAll(selectedTags);
 
             // Validate the selection
-            // Map<String, Object> validation =
-            // hierarchicalSelectionService.validateFieldSelection(processedTags);
-            Map<String, Object> validation = new HashMap<>();
-            validation.put("valid", true);
-            validation.put("errors", new ArrayList<>());
-            validation.put("warnings", new ArrayList<>());
+            Map<String, Object> validation = hierarchicalSelectionService.validateFieldSelection(processedTags);
 
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
