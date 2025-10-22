@@ -563,98 +563,41 @@ export class AdvancedGeneratorComponent implements OnInit {
       return;
     }
 
-    // Prepare data for Excel
-    const excelData = this.prepareExcelData();
+    // Prepare data for Excel - only permutation details
+    const permutationData = this.preparePermutationData();
     
-    // Create workbook
+    // Create workbook with single sheet
     const wb = XLSX.utils.book_new();
     
-    // Add permutation details sheet
-    const ws1 = XLSX.utils.json_to_sheet(excelData.permutationDetails);
-    XLSX.utils.book_append_sheet(wb, ws1, 'Permutation Details');
-    
-    // Add summary sheet
-    const ws2 = XLSX.utils.json_to_sheet(excelData.summary);
-    XLSX.utils.book_append_sheet(wb, ws2, 'Summary');
-    
-    // Add test case details sheet
-    const ws3 = XLSX.utils.json_to_sheet(excelData.testCases);
-    XLSX.utils.book_append_sheet(wb, ws3, 'Test Cases');
+    // Add only permutation details sheet
+    const ws = XLSX.utils.json_to_sheet(permutationData);
+    XLSX.utils.book_append_sheet(wb, ws, 'Permutations');
     
     // Generate and download Excel file
-    const fileName = `PACS008_Test_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+    const fileName = `PACS008_Permutations_${new Date().toISOString().split('T')[0]}.xlsx`;
     XLSX.writeFile(wb, fileName);
   }
 
   /**
-   * Prepare data for Excel export
+   * Prepare permutation data for Excel export - single sheet only
    */
-  private prepareExcelData(): any {
-    const permutationDetails: any[] = [];
-    const testCases: any[] = [];
-    const summary: any[] = [];
+  private preparePermutationData(): any[] {
+    const permutationData: any[] = [];
 
-    // Generate permutation details
+    // Generate permutation details for each message
     this.generatedMessages.forEach((message, index) => {
       const tcNumber = index + 1;
       
       // Extract permutation details from message
       const permutation = this.extractPermutationFromMessage(message);
       
-      permutationDetails.push({
+      permutationData.push({
         'TC': tcNumber,
-        'Permutation': permutation,
-        'FileName': message.fileName,
-        'GeneratedAt': message.generatedAt,
-        'Size': message.size,
-        'Valid': 'Yes' // Assume all generated messages are valid
-      });
-
-      testCases.push({
-        'Test Case': tcNumber,
-        'File Name': message.fileName,
-        'XML Content': message.xmlContent,
-        'Generated At': message.generatedAt,
-        'Size (chars)': message.size,
-        'Valid': 'Yes' // Assume all generated messages are valid
+        'Permutation': permutation
       });
     });
 
-    // Generate summary
-    summary.push({
-      'Metric': 'Total Test Cases',
-      'Value': this.generatedMessages.length
-    });
-    summary.push({
-      'Metric': 'Valid Messages',
-      'Value': this.generatedMessages.length // All generated messages are considered valid
-    });
-    summary.push({
-      'Metric': 'Invalid Messages',
-      'Value': 0 // No invalid messages in current implementation
-    });
-    summary.push({
-      'Metric': 'Success Rate',
-      'Value': '100.00%' // All messages are valid
-    });
-    summary.push({
-      'Metric': 'Total Combinations',
-      'Value': this.maxPossibleCombinations
-    });
-    summary.push({
-      'Metric': 'User Selected Tags',
-      'Value': this.getUserSelectedTagsCount()
-    });
-    summary.push({
-      'Metric': 'Report Generated',
-      'Value': new Date().toISOString()
-    });
-
-    return {
-      permutationDetails,
-      testCases,
-      summary
-    };
+    return permutationData;
   }
 
   /**
@@ -680,13 +623,23 @@ export class AdvancedGeneratorComponent implements OnInit {
           const children = Array.from(node.children);
           children.forEach(child => {
             if (child.textContent && child.textContent.trim()) {
+              // Format as "Element→ChildElement" (using arrow symbol)
               permutations.push(`${element}→${child.tagName}`);
             }
           });
         }
       });
       
-      return permutations.join(', ');
+      // If no permutations found, try to extract from message permutations if available
+      if (permutations.length === 0 && message.permutations) {
+        message.permutations.forEach(perm => {
+          if (perm.parentTag && perm.selectedChoice) {
+            permutations.push(`${perm.parentTag}→${perm.selectedChoice}`);
+          }
+        });
+      }
+      
+      return permutations.length > 0 ? permutations.join(', ') : 'No permutations detected';
     } catch (error) {
       console.error('Error extracting permutation:', error);
       return 'Error parsing XML';
