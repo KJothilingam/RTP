@@ -141,6 +141,17 @@
   }
 }
 
+/* Permutation expand/collapse animation */
+.rotate-180 {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Smooth transitions for permutation details */
+.transition-colors {
+  transition: color 0.2s ease-in-out;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .lg\:grid-cols-3 {

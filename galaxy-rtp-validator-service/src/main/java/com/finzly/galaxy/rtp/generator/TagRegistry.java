@@ -18,12 +18,12 @@ import java.util.stream.Collectors;
  */
 @Component
 public class TagRegistry {
-    
+
     private Map<String, Tag> tags = new HashMap<>();
-    
+
     @Autowired
     private FieldCategorizationService fieldCategorizationService;
-    
+
     @PostConstruct
     public void initializeTags() {
         // Initialize all tag instances
@@ -149,7 +149,7 @@ public class TagRegistry {
         registerTag(new UltmtDbtrPrvtIdOthrIdTag());
         registerTag(new UltmtDbtrPrvtIdOthrSchmeNmTag());
         registerTag(new UltmtDbtrPrvtIdOthrSchmeNmPrtryTag());
-        
+
         // Group 4: Debtor (Dbtr)
         registerTag(new DbtrTag());
         registerTag(new DbtrNmTag());
@@ -169,7 +169,7 @@ public class TagRegistry {
         registerTag(new DbtrIdPrvtIdDtAndPlcOfBirthBirthDtTag());
         registerTag(new DbtrIdPrvtIdDtAndPlcOfBirthCityOfBirthTag());
         registerTag(new DbtrIdPrvtIdDtAndPlcOfBirthCtryOfBirthTag());
-        
+
         // Group 5: Debtor Account (DbtrAcct)
         registerTag(new DbtrAcctTag());
         registerTag(new DbtrAcctIdTag());
@@ -177,35 +177,35 @@ public class TagRegistry {
         registerTag(new DbtrAcctIdOthrTag());
         registerTag(new DbtrAcctIdOthrIdTag());
         registerTag(new DbtrAcctNmTag());
-        
+
         // Group 6: Debtor Agent (DbtrAgt)
         registerTag(new DbtrAgtTag());
         registerTag(new DbtrAgtFinInstnIdTag());
         registerTag(new DbtrAgtFinInstnIdBICFITag());
         registerTag(new DbtrAgtFinInstnIdClrSysMmbIdTag());
         registerTag(new DbtrAgtFinInstnIdClrSysMmbIdMmbIdTag());
-        
+
         // Group 7: Debtor Agent Account (DbtrAgtAcct)
         registerTag(new DbtrAgtAcctTag());
         registerTag(new DbtrAgtAcctIdTag());
         registerTag(new DbtrAgtAcctIdIBANTag());
         registerTag(new DbtrAgtAcctIdOthrTag());
         registerTag(new DbtrAgtAcctIdOthrIdTag());
-        
+
         // Group 8: Creditor Agent (CdtrAgt)
         registerTag(new CdtrAgtTag());
         registerTag(new CdtrAgtFinInstnIdTag());
         registerTag(new CdtrAgtFinInstnIdBICFITag());
         registerTag(new CdtrAgtFinInstnIdClrSysMmbIdTag());
         registerTag(new CdtrAgtFinInstnIdClrSysMmbIdMmbIdTag());
-        
+
         // Group 9: Creditor Agent Account (CdtrAgtAcct)
         registerTag(new CdtrAgtAcctTag());
         registerTag(new CdtrAgtAcctIdTag());
         registerTag(new CdtrAgtAcctIdIBANTag());
         registerTag(new CdtrAgtAcctIdOthrTag());
         registerTag(new CdtrAgtAcctIdOthrIdTag());
-        
+
         // Group 10: Creditor (Cdtr)
         registerTag(new CdtrTag());
         registerTag(new CdtrNmTag());
@@ -225,7 +225,7 @@ public class TagRegistry {
         registerTag(new CdtrIdPrvtIdDtAndPlcOfBirthBirthDtTag());
         registerTag(new CdtrIdPrvtIdDtAndPlcOfBirthCityOfBirthTag());
         registerTag(new CdtrIdPrvtIdDtAndPlcOfBirthCtryOfBirthTag());
-        
+
         // Group 11: Creditor Account (CdtrAcct)
         registerTag(new CdtrAcctTag());
         registerTag(new CdtrAcctIdTag());
@@ -235,7 +235,7 @@ public class TagRegistry {
         registerTag(new CdtrAcctNmTag());
         registerTag(new CdtrAcctPrxyTag());
         registerTag(new CdtrAcctPrxyIdTag());
-        
+
         // Group 12: Ultimate Creditor (UltmtCdtr)
         registerTag(new UltmtCdtrTag());
         registerTag(new UltmtCdtrNmTag());
@@ -286,6 +286,9 @@ public class TagRegistry {
         registerTag(new RmtInfTag());
         registerTag(new UstrdTag());
         registerTag(new StrdTag());
+        registerTag(new UltmtDbtrTag());
+        registerTag(new OrgIdTag());
+        registerTag(new PrvtIdTag());
         registerTag(new RfrdDocInfTag());
         registerTag(new RfrdDocInfTpTag());
         registerTag(new RfrdDocInfTpCdOrPrtryTag());
@@ -310,45 +313,51 @@ public class TagRegistry {
         registerTag(new InvceeIdOrgIdOthrTag());
         registerTag(new InvceeIdOrgIdOthrIdTag());
     }
-    
+
     /**
      * Register a tag in the registry.
+     * 
      * @param tag The tag to register
      */
     public void registerTag(Tag tag) {
         // Set the field category based on the RTP specification
-        FieldCategorizationService.FieldCategory category = fieldCategorizationService.getFieldCategory(tag.getTagName());
+        FieldCategorizationService.FieldCategory category = fieldCategorizationService
+                .getFieldCategory(tag.getTagName());
         tag.setFieldCategory(category);
         tags.put(tag.getTagName(), tag);
     }
-    
+
     /**
      * Get a tag by its name.
+     * 
      * @param tagName The tag name
      * @return The tag instance, or null if not found
      */
     public Tag getTag(String tagName) {
         return tags.get(tagName);
     }
-    
+
     /**
      * Get all registered tags.
+     * 
      * @return Map of tag names to tag instances
      */
     public Map<String, Tag> getAllTags() {
         return new HashMap<>(tags);
     }
-    
+
     /**
      * Get all tag names.
+     * 
      * @return Set of tag names
      */
     public Set<String> getAllTagNames() {
         return tags.keySet();
     }
-    
+
     /**
      * Get tags by category (based on XPath patterns).
+     * 
      * @param category The category (e.g., "GrpHdr", "SttlmInf")
      * @return List of tags in the category
      */
@@ -357,9 +366,10 @@ public class TagRegistry {
                 .filter(tag -> tag.getXpath() != null && tag.getXpath().contains(category))
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get mandatory tags based on RTP specification.
+     * 
      * @return List of mandatory tags
      */
     public List<Tag> getMandatoryTags() {
@@ -367,9 +377,10 @@ public class TagRegistry {
                 .filter(Tag::isMandatory)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get optional tags based on RTP specification.
+     * 
      * @return List of optional tags
      */
     public List<Tag> getOptionalTags() {
@@ -377,9 +388,10 @@ public class TagRegistry {
                 .filter(Tag::isOptional)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get tags that have validation rules.
+     * 
      * @return List of tags with rules
      */
     public List<Tag> getTagsWithRules() {
@@ -387,9 +399,10 @@ public class TagRegistry {
                 .filter(tag -> tag.getRules() != null && !tag.getRules().isEmpty())
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get tags that have permitted codes.
+     * 
      * @return List of tags with permitted codes
      */
     public List<Tag> getTagsWithPermittedCodes() {
@@ -397,31 +410,34 @@ public class TagRegistry {
                 .filter(tag -> tag.getPermittedCodes() != null && !tag.getPermittedCodes().isEmpty())
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get the total number of registered tags.
+     * 
      * @return Number of tags
      */
     public int getTagCount() {
         return tags.size();
     }
-    
+
     /**
      * Check if a tag exists.
+     * 
      * @param tagName The tag name
      * @return true if tag exists, false otherwise
      */
     public boolean hasTag(String tagName) {
         return tags.containsKey(tagName);
     }
-    
+
     /**
      * Get tag metadata for display purposes.
+     * 
      * @return Map of tag names to their basic metadata
      */
     public Map<String, Map<String, Object>> getTagMetadata() {
         Map<String, Map<String, Object>> metadata = new HashMap<>();
-        
+
         for (Map.Entry<String, Tag> entry : tags.entrySet()) {
             Tag tag = entry.getValue();
             Map<String, Object> tagInfo = new HashMap<>();
@@ -435,15 +451,16 @@ public class TagRegistry {
             tagInfo.put("reasonCodes", tag.getReasonCodes());
             tagInfo.put("notes", tag.getNotes());
             tagInfo.put("permittedCodes", tag.getPermittedCodes());
-            
+
             metadata.put(entry.getKey(), tagInfo);
         }
-        
+
         return metadata;
     }
-    
+
     /**
      * Get all tag details for UI display.
+     * 
      * @return List of tag details with all necessary information
      */
     public List<Map<String, Object>> getAllTagDetails() {
@@ -467,9 +484,10 @@ public class TagRegistry {
                 })
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get all available categories.
+     * 
      * @return Set of unique categories
      */
     public Set<String> getCategories() {
@@ -477,9 +495,10 @@ public class TagRegistry {
                 .map(this::getTagCategory)
                 .collect(Collectors.toSet());
     }
-    
+
     /**
      * Get field categorization statistics.
+     * 
      * @return Map with counts of mandatory, optional, and conditional fields
      */
     public Map<String, Integer> getFieldCategorizationStatistics() {
@@ -490,9 +509,10 @@ public class TagRegistry {
         stats.put("TOTAL", tags.size());
         return stats;
     }
-    
+
     /**
      * Get conditional tags based on RTP specification.
+     * 
      * @return List of conditional tags
      */
     public List<Tag> getConditionalTags() {
@@ -500,9 +520,10 @@ public class TagRegistry {
                 .filter(Tag::isConditional)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Determine if a tag is conditional based on business rules.
+     * 
      * @param tag The tag to analyze
      * @return true if the tag is conditional
      */
@@ -511,89 +532,102 @@ public class TagRegistry {
         if (isSpecificConditionalField(tag)) {
             return true;
         }
-        
+
         // Exclude the main OthrId tag from being marked as conditional
-        if ("OthrId".equals(tag.getTagName()) && 
-            "FITOFICstmrCdtTrf/CdtTrfTxInf/PrvsInstgAgt1Acct/Id/Othr/Id".equals(tag.getXpath())) {
+        if ("OthrId".equals(tag.getTagName()) &&
+                "FITOFICstmrCdtTrf/CdtTrfTxInf/PrvsInstgAgt1Acct/Id/Othr/Id".equals(tag.getXpath())) {
             return false;
         }
-        
+
         // Exclude the CtgyPurp tag from being marked as conditional
         if ("CtgyPurp".equals(tag.getTagName())) {
             return false;
         }
-        
-        // Exclude all account identification fields from being marked as conditional based on text rules
-        // These fields have [1..1] occurrence making them mandatory within their parent context
+
+        // Exclude all account identification fields from being marked as conditional
+        // based on text rules
+        // These fields have [1..1] occurrence making them mandatory within their parent
+        // context
         String tagName = tag.getTagName();
-        if (tagName != null && (tagName.contains("AcctIBAN") || tagName.contains("AcctIdIBAN") || tagName.contains("AcctOthrId") || tagName.contains("AcctIdOthrId"))) {
+        if (tagName != null && (tagName.contains("AcctIBAN") || tagName.contains("AcctIdIBAN")
+                || tagName.contains("AcctOthrId") || tagName.contains("AcctIdOthrId"))) {
             return false;
         }
-        
-        // Exclude the generic IBAN tag (but not the AcctIBAN variants) from being marked as conditional based on text rules
+
+        // Exclude the generic IBAN tag (but not the AcctIBAN variants) from being
+        // marked as conditional based on text rules
         if ("IBAN".equals(tagName) && tag.getXpath() != null && tag.getXpath().contains("PrvsInstgAgt1Acct")) {
             return false;
         }
-        
-        // Exclude child fields of conditional parent fields from being marked as conditional
+
+        // Exclude child fields of conditional parent fields from being marked as
+        // conditional
         // based solely on text matching (they inherit their parent's conditionality)
         String xpath = tag.getXpath();
         if (xpath != null) {
-            // If this is a child of IntrmyAgt1/2/3 or PrvsInstgAgt1/2/3, don't mark as conditional
+            // If this is a child of IntrmyAgt1/2/3 or PrvsInstgAgt1/2/3, don't mark as
+            // conditional
             // unless it's explicitly listed in isSpecificConditionalField
             if ((xpath.contains("/IntrmyAgt1/") || xpath.contains("/IntrmyAgt2/") || xpath.contains("/IntrmyAgt3/") ||
-                 xpath.contains("/PrvsInstgAgt1/") || xpath.contains("/PrvsInstgAgt2/") || xpath.contains("/PrvsInstgAgt3/")) &&
-                !xpath.endsWith("/IntrmyAgt1") && !xpath.endsWith("/IntrmyAgt2") && !xpath.endsWith("/IntrmyAgt3") &&
-                !xpath.endsWith("/PrvsInstgAgt1") && !xpath.endsWith("/PrvsInstgAgt2") && !xpath.endsWith("/PrvsInstgAgt3") &&
-                !xpath.endsWith("/IntrmyAgt1Acct") && !xpath.endsWith("/IntrmyAgt2Acct") && !xpath.endsWith("/IntrmyAgt3Acct") &&
-                !xpath.endsWith("/PrvsInstgAgt1Acct") && !xpath.endsWith("/PrvsInstgAgt2Acct") && !xpath.endsWith("/PrvsInstgAgt3Acct")) {
+                    xpath.contains("/PrvsInstgAgt1/") || xpath.contains("/PrvsInstgAgt2/")
+                    || xpath.contains("/PrvsInstgAgt3/")) &&
+                    !xpath.endsWith("/IntrmyAgt1") && !xpath.endsWith("/IntrmyAgt2") && !xpath.endsWith("/IntrmyAgt3")
+                    &&
+                    !xpath.endsWith("/PrvsInstgAgt1") && !xpath.endsWith("/PrvsInstgAgt2")
+                    && !xpath.endsWith("/PrvsInstgAgt3") &&
+                    !xpath.endsWith("/IntrmyAgt1Acct") && !xpath.endsWith("/IntrmyAgt2Acct")
+                    && !xpath.endsWith("/IntrmyAgt3Acct") &&
+                    !xpath.endsWith("/PrvsInstgAgt1Acct") && !xpath.endsWith("/PrvsInstgAgt2Acct")
+                    && !xpath.endsWith("/PrvsInstgAgt3Acct")) {
                 return false;
             }
         }
-        
+
         String description = tag.getIsoDescription();
         String rules = tag.getRules() != null ? String.join(" ", tag.getRules()) : "";
         String notes = tag.getNotes() != null ? String.join(" ", tag.getNotes()) : "";
-        
+
         String fullText = (description + " " + rules + " " + notes).toLowerCase();
-        
+
         // Check for conditional business rules
         return fullText.contains("only permitted when") ||
-               fullText.contains("required when") ||
-               fullText.contains("only when") ||
-               fullText.contains("permitted when") ||
-               fullText.contains("depends on") ||
-               fullText.contains("conditional") ||
-               fullText.contains("indirect domestic") ||
-               fullText.contains("olo") ||
-               fullText.contains("ixb") ||
-               fullText.contains("intermediary") ||
-               fullText.contains("zelle") ||
-               fullText.contains("return (rtrn)") ||
-               // Additional conditional patterns from RTP specification
-               fullText.contains("only allowed when") ||
-               fullText.contains("allowed when") ||
-               fullText.contains("required if") ||
-               fullText.contains("mandatory if") ||
-               fullText.contains("based on") ||
-               fullText.contains("depending on") ||
-               fullText.contains("subject to");
+                fullText.contains("required when") ||
+                fullText.contains("only when") ||
+                fullText.contains("permitted when") ||
+                fullText.contains("depends on") ||
+                fullText.contains("conditional") ||
+                fullText.contains("indirect domestic") ||
+                fullText.contains("olo") ||
+                fullText.contains("ixb") ||
+                fullText.contains("intermediary") ||
+                fullText.contains("zelle") ||
+                fullText.contains("return (rtrn)") ||
+                // Additional conditional patterns from RTP specification
+                fullText.contains("only allowed when") ||
+                fullText.contains("allowed when") ||
+                fullText.contains("required if") ||
+                fullText.contains("mandatory if") ||
+                fullText.contains("based on") ||
+                fullText.contains("depending on") ||
+                fullText.contains("subject to");
     }
-    
+
     /**
-     * Check if a specific field is conditional based on field name and known patterns.
+     * Check if a specific field is conditional based on field name and known
+     * patterns.
+     * 
      * @param tag The tag to analyze
      * @return true if the field is known to be conditional
      */
     private boolean isSpecificConditionalField(Tag tag) {
         String tagName = tag.getTagName();
         String xpath = tag.getXpath();
-        
+
         // BICFI is conditional - only allowed when Local Instrument is "OLO" or "IXB"
         if ("BICFI".equals(tagName)) {
             return true;
         }
-        
+
         // IBAN is conditional - only allowed when Local Instrument is "OLO" or "IXB"
         // But only for specific account identification contexts, not all IBAN fields
         if ("IBAN".equals(tagName) && xpath != null) {
@@ -607,22 +641,23 @@ public class TagRegistry {
                 return true;
             }
         }
-        
+
         // ClrSysMmbId is conditional based on clearing system type
         if ("ClrSysMmbId".equals(tagName)) {
             return true;
         }
-        
+
         // Othr identification fields are conditional based on identification scheme
         // Only when they are alternative identification methods in specific contexts
-        if ("Othr".equals(tagName) && xpath != null && 
-            (xpath.contains("FinInstnId") || xpath.contains("OrgId") || xpath.contains("PrvtId") ||
-             xpath.contains("PrvsInstgAgt") || xpath.contains("IntrmyAgt") || 
-             xpath.contains("DbtrAgt") || xpath.contains("CdtrAgt"))) {
+        if ("Othr".equals(tagName) && xpath != null &&
+                (xpath.contains("FinInstnId") || xpath.contains("OrgId") || xpath.contains("PrvtId") ||
+                        xpath.contains("PrvsInstgAgt") || xpath.contains("IntrmyAgt") ||
+                        xpath.contains("DbtrAgt") || xpath.contains("CdtrAgt"))) {
             return true;
         }
-        
-        // OthrId is conditional - only allowed when Local Instrument is "OLO", "INDIRECT DOMESTIC", or "IXB"
+
+        // OthrId is conditional - only allowed when Local Instrument is "OLO",
+        // "INDIRECT DOMESTIC", or "IXB"
         // But only for specific account identification contexts, not all OthrId fields
         // Exclude the main OthrId tag which should be MANDATORY
         if ("OthrId".equals(tagName) && xpath != null) {
@@ -631,55 +666,63 @@ public class TagRegistry {
                 return false;
             }
             // Other OthrId tags in specific contexts are conditional
-            if (xpath.contains("PrvsInstgAgt") || xpath.contains("IntrmyAgt") || 
-                xpath.contains("DbtrAgt") || xpath.contains("CdtrAgt")) {
+            if (xpath.contains("PrvsInstgAgt") || xpath.contains("IntrmyAgt") ||
+                    xpath.contains("DbtrAgt") || xpath.contains("CdtrAgt")) {
                 return true;
             }
         }
-        
-        // Previous Instructing Agent fields are optional (not conditional at the parent level)
-        // The child fields (FinInstnId, BICFI, etc.) are conditional based on business rules
-        // if (tagName.equals("PrvsInstgAgt1") || tagName.equals("PrvsInstgAgt2") || tagName.equals("PrvsInstgAgt3")) {
-        //     return true;
+
+        // Previous Instructing Agent fields are optional (not conditional at the parent
+        // level)
+        // The child fields (FinInstnId, BICFI, etc.) are conditional based on business
+        // rules
+        // if (tagName.equals("PrvsInstgAgt1") || tagName.equals("PrvsInstgAgt2") ||
+        // tagName.equals("PrvsInstgAgt3")) {
+        // return true;
         // }
-        
-        // Previous Instructing Agent account fields are optional (not conditional at the parent level)
+
+        // Previous Instructing Agent account fields are optional (not conditional at
+        // the parent level)
         // The child fields (Id, IBAN, Othr) are conditional based on business rules
-        // if (tagName.equals("PrvsInstgAgt1Acct") || tagName.equals("PrvsInstgAgt2Acct") || tagName.equals("PrvsInstgAgt3Acct")) {
-        //     return true;
+        // if (tagName.equals("PrvsInstgAgt1Acct") ||
+        // tagName.equals("PrvsInstgAgt2Acct") || tagName.equals("PrvsInstgAgt3Acct")) {
+        // return true;
         // }
-        
+
         // Intermediary Agent fields are conditional - only the main agent fields
         if (tagName.equals("IntrmyAgt1") || tagName.equals("IntrmyAgt2") || tagName.equals("IntrmyAgt3")) {
             return true;
         }
-        
-        // Intermediary Agent account fields are conditional - only the main account fields
+
+        // Intermediary Agent account fields are conditional - only the main account
+        // fields
         if (tagName.equals("IntrmyAgt1Acct") || tagName.equals("IntrmyAgt2Acct") || tagName.equals("IntrmyAgt3Acct")) {
             return true;
         }
-        
-        // Ultimate Debtor/Creditor fields are optional (not conditional at the parent level)
+
+        // Ultimate Debtor/Creditor fields are optional (not conditional at the parent
+        // level)
         // The child fields (Id, Nm) are conditional based on business rules
         // if (tagName.equals("UltmtDbtr") || tagName.equals("UltmtCdtr")) {
-        //     return true;
+        // return true;
         // }
-        
+
         // Ultimate Debtor/Creditor ID fields are conditional based on business rules
         if (tagName.equals("UltmtDbtrId") || tagName.equals("UltmtCdtrId")) {
             return true;
         }
-        
+
         // Ultimate Debtor/Creditor Name fields are conditional based on business rules
         if (tagName.equals("UltmtDbtrNm") || tagName.equals("UltmtCdtrNm")) {
             return true;
         }
-        
+
         return false;
     }
-    
+
     /**
      * Determine tag type based on RTP specification categorization.
+     * 
      * @param tag The tag to analyze
      * @return Tag type (MANDATORY, OPTIONAL, CONDITIONAL)
      */
@@ -688,7 +731,7 @@ public class TagRegistry {
         if (category == null) {
             return "OPTIONAL";
         }
-        
+
         switch (category) {
             case MANDATORY:
                 return "MANDATORY";
@@ -700,9 +743,10 @@ public class TagRegistry {
                 return "OPTIONAL";
         }
     }
-    
+
     /**
      * Determine tag category based on XPath.
+     * 
      * @param tag The tag to analyze
      * @return Category name
      */
@@ -711,7 +755,7 @@ public class TagRegistry {
         if (xpath == null) {
             return "Other";
         }
-        
+
         if (xpath.contains("GrpHdr")) {
             return "Group Header";
         } else if (xpath.contains("SttlmInf")) {
@@ -734,9 +778,10 @@ public class TagRegistry {
             return "Other";
         }
     }
-    
+
     /**
      * Determine data type based on tag format and length.
+     * 
      * @param tag The tag to analyze
      * @return Data type string
      */
@@ -745,7 +790,7 @@ public class TagRegistry {
         if (format == null) {
             return "String";
         }
-        
+
         if (format.contains("Date")) {
             return "Date";
         } else if (format.contains("Time")) {

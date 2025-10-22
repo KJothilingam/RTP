@@ -2,74 +2,89 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>MSG459937006</MsgId>
-            <CreDtTm>2025-10-03T15:50:19.9375776</CreDtTm>
+            <Message Identification>M20251022BN3C2XDBJZCBZRJ38824</Message Identification>
+            <Interbank Settlement Date>2025-10-22</Interbank Settlement Date>
+            <Number Of Transactions>1</Number Of Transactions>
+            <Total Interbank Settlement Amount>5593315446329827.78</Total Interbank Settlement Amount>
+            <Creation Date Time>2025-10-22T05:56:02</Creation Date Time>
+            <MsgId>MSG61761126962502</MsgId>
+            <CreDtTm>2025-10-22T15:26:02.502597400</CreDtTm>
             <NbOfTxs>1</NbOfTxs>
-            <TtlIntrBkSttlmAmt Ccy="USD">100006.00</TtlIntrBkSttlmAmt>
-            <IntrBkSttlmDt>2025-10-09</IntrBkSttlmDt>
-            <SttlmInf>
-                <SttlmMtd>CLRG</SttlmMtd>
-                <ClrSys>
-                    <Cd>TCH</Cd>
-                </ClrSys>
-            </SttlmInf>
+            <TtlIntrBkSttlmAmt Ccy="USD">100.00</TtlIntrBkSttlmAmt>
+            <IntrBkSttlmDt>2025-10-22</IntrBkSttlmDt>
         </GrpHdr>
         <CdtTrfTxInf>
+            <Charge Bearer>SLEV</Charge Bearer>
+            <Interbank Settlement Amount>709399718095227.62</Interbank Settlement Amount>
             <PmtId>
-                <InstrId>INSTR459937006</InstrId>
-                <EndToEndId>E2E459937006</EndToEndId>
-                <TxId>TX459937006</TxId>
+                <InstrId>INSTR6</InstrId>
+                <EndToEndId>E2E6</EndToEndId>
+                <TxId>TXN6</TxId>
             </PmtId>
             <PmtTpInf>
                 <SvcLvl>
-                    <Cd>SDVA</Cd>
+                    <Cd>URGP</Cd>
                 </SvcLvl>
                 <LclInstrm>
-                    <Prtry>FOREIGN AFFILIATE</Prtry>
+                    <Prtry>RTP</Prtry>
                 </LclInstrm>
                 <CtgyPurp>
-                    <Prtry>CONSUMER</Prtry>
+                    <Prtry>CASH</Prtry>
                 </CtgyPurp>
             </PmtTpInf>
-            <IntrBkSttlmAmt Ccy="USD">100006.00</IntrBkSttlmAmt>
-            <ChrgBr>SLEV</ChrgBr>
+            <IntrBkSttlmAmt Ccy="USD">100.00</IntrBkSttlmAmt>
+            <ChrgBr>DEBT</ChrgBr>
             <InstgAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstgAgtBICFI_1759486459938</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </InstgAgt>
             <InstdAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstdAgtBICFI_1759486459938</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </InstdAgt>
             <Dbtr>
-                <Nm>David Miller</Nm>
+                <Nm>Jane Smith</Nm>
+                <PstlAdr>
+                    <StrtNm>456 Oak Ave</StrtNm>
+                    <PstCd>90210</PstCd>
+                    <TwnNm>Los Angeles</TwnNm>
+                    <CtrySubDvsn>CA</CtrySubDvsn>
+                    <Ctry>US</Ctry>
+                </PstlAdr>
             </Dbtr>
             <DbtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_DbtrAcctIban_1759486459938</IBAN>
+                    <IBAN>US01TCH0523284715</IBAN>
                 </Id>
-                <Nm>David Miller Account</Nm>
+                <Nm>Jane Smith Account</Nm>
             </DbtrAcct>
             <DbtrAgt>
                 <FinInstnId>
-                    <BICFI>MORGUS33</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </DbtrAgt>
             <CdtrAgt>
                 <FinInstnId>
-                    <BICFI>MORGUS33</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </CdtrAgt>
             <Cdtr>
-                <Nm>David Miller</Nm>
+                <Nm>Jane Smith</Nm>
+                <PstlAdr>
+                    <StrtNm>456 Oak Ave</StrtNm>
+                    <PstCd>90210</PstCd>
+                    <TwnNm>Los Angeles</TwnNm>
+                    <CtrySubDvsn>CA</CtrySubDvsn>
+                    <Ctry>US</Ctry>
+                </PstlAdr>
             </Cdtr>
             <CdtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_CdtrAcctIban_1759486459939</IBAN>
+                    <IBAN>US01TCH0523284716</IBAN>
                 </Id>
-                <Nm>David Miller Account</Nm>
+                <Nm>Jane Smith Account</Nm>
             </CdtrAcct>
         </CdtTrfTxInf>
     </FIToFICstmrCdtTrf>

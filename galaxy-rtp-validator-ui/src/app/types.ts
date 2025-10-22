@@ -45,3 +45,20 @@ export interface RoutingNumber {
   bankName: string;
   number: string;
 }
+
+export interface GeneratedMessage {
+  id: number;
+  xmlContent: string;
+  fileName: string;
+  size: number;
+  generatedAt: string;
+  permutations?: PermutationDetail[];
+}
+
+export interface PermutationDetail {
+  parentTag?: string;
+  selectedChoice?: string;
+  availableChoices?: string[];
+  choiceType: 'CHOICE' | 'REGULAR';
+  tagName?: string;
+}

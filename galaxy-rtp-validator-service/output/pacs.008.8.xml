@@ -2,74 +2,89 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>MSG460006008</MsgId>
-            <CreDtTm>2025-10-03T15:52:20.0064233</CreDtTm>
+            <Message Identification>M20251022KWU7E2DNK3GBRON9252699</Message Identification>
+            <Interbank Settlement Date>2025-10-22</Interbank Settlement Date>
+            <Number Of Transactions>1</Number Of Transactions>
+            <Total Interbank Settlement Amount>3986681135387143.43</Total Interbank Settlement Amount>
+            <Creation Date Time>2025-10-22T05:56:02</Creation Date Time>
+            <MsgId>MSG81761126962539</MsgId>
+            <CreDtTm>2025-10-22T15:26:02.539596800</CreDtTm>
             <NbOfTxs>1</NbOfTxs>
-            <TtlIntrBkSttlmAmt Ccy="USD">1000008.00</TtlIntrBkSttlmAmt>
-            <IntrBkSttlmDt>2025-10-11</IntrBkSttlmDt>
-            <SttlmInf>
-                <SttlmMtd>CLRG</SttlmMtd>
-                <ClrSys>
-                    <Cd>TCH</Cd>
-                </ClrSys>
-            </SttlmInf>
+            <TtlIntrBkSttlmAmt Ccy="USD">100.00</TtlIntrBkSttlmAmt>
+            <IntrBkSttlmDt>2025-10-22</IntrBkSttlmDt>
         </GrpHdr>
         <CdtTrfTxInf>
+            <Charge Bearer>SLEV</Charge Bearer>
+            <Interbank Settlement Amount>509638811962856.32</Interbank Settlement Amount>
             <PmtId>
-                <InstrId>INSTR460006008</InstrId>
-                <EndToEndId>E2E460006008</EndToEndId>
-                <TxId>TX460006008</TxId>
+                <InstrId>INSTR8</InstrId>
+                <EndToEndId>E2E8</EndToEndId>
+                <TxId>TXN8</TxId>
             </PmtId>
             <PmtTpInf>
                 <SvcLvl>
-                    <Cd>SDVA</Cd>
+                    <Cd>URGP</Cd>
                 </SvcLvl>
                 <LclInstrm>
-                    <Prtry>ZELLE</Prtry>
+                    <Prtry>RTP</Prtry>
                 </LclInstrm>
                 <CtgyPurp>
-                    <Prtry>CONSUMER</Prtry>
+                    <Prtry>CASH</Prtry>
                 </CtgyPurp>
             </PmtTpInf>
-            <IntrBkSttlmAmt Ccy="USD">1000008.00</IntrBkSttlmAmt>
-            <ChrgBr>SLEV</ChrgBr>
+            <IntrBkSttlmAmt Ccy="USD">100.00</IntrBkSttlmAmt>
+            <ChrgBr>DEBT</ChrgBr>
             <InstgAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstgAgtBICFI_1759486460007</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </InstgAgt>
             <InstdAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstdAgtBICFI_1759486460007</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </InstdAgt>
             <Dbtr>
-                <Nm>James Martinez</Nm>
+                <Nm>Jane Smith</Nm>
+                <PstlAdr>
+                    <StrtNm>456 Oak Ave</StrtNm>
+                    <PstCd>90210</PstCd>
+                    <TwnNm>Los Angeles</TwnNm>
+                    <CtrySubDvsn>CA</CtrySubDvsn>
+                    <Ctry>US</Ctry>
+                </PstlAdr>
             </Dbtr>
             <DbtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_DbtrAcctIban_1759486460007</IBAN>
+                    <IBAN>US01TCH0523284715</IBAN>
                 </Id>
-                <Nm>James Martinez Account</Nm>
+                <Nm>Jane Smith Account</Nm>
             </DbtrAcct>
             <DbtrAgt>
                 <FinInstnId>
-                    <BICFI>UBSWUS33</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </DbtrAgt>
             <CdtrAgt>
                 <FinInstnId>
-                    <BICFI>UBSWUS33</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </CdtrAgt>
             <Cdtr>
-                <Nm>James Martinez</Nm>
+                <Nm>Jane Smith</Nm>
+                <PstlAdr>
+                    <StrtNm>456 Oak Ave</StrtNm>
+                    <PstCd>90210</PstCd>
+                    <TwnNm>Los Angeles</TwnNm>
+                    <CtrySubDvsn>CA</CtrySubDvsn>
+                    <Ctry>US</Ctry>
+                </PstlAdr>
             </Cdtr>
             <CdtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_CdtrAcctIban_1759486460008</IBAN>
+                    <IBAN>US01TCH0523284716</IBAN>
                 </Id>
-                <Nm>James Martinez Account</Nm>
+                <Nm>Jane Smith Account</Nm>
             </CdtrAcct>
         </CdtTrfTxInf>
     </FIToFICstmrCdtTrf>

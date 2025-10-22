@@ -45,6 +45,7 @@ export interface RtpResponse {
 // Tag-based generation interfaces
 export interface TagBasedGenerateRequest {
   numberOfFiles: number;
+  numberOfMessages?: number; // Add this for backend compatibility
   messageType: string;
   typeOfPayments?: string;
   optionalTags?: string;
@@ -52,7 +53,6 @@ export interface TagBasedGenerateRequest {
   generationSettings?: {
     numberOfMessages: number;
     maxCombinations: number;
-    includeMandatory: boolean;
   };
 }
 
@@ -133,7 +133,7 @@ export class RtpService {
 
   // New tag-based generation methods
   generateTagBasedMessages(request: TagBasedGenerateRequest): Observable<TagBasedResponse> {
-    return this.http.post<TagBasedResponse>(`/rtp-message/rtp/tag-based/generate`, request);
+    return this.http.post<TagBasedResponse>(`/rtp-message/rtp/tag-based/generate-multiple`, request);
   }
 
   getTagRegistry(): Observable<TagRegistryResponse> {
@@ -172,6 +172,20 @@ export class RtpService {
     }>(`/rtp-message/rtp/tag-based/preview`, request);
   }
 
+  getMaxCombinations(request: { selectedTags: string[] }): Observable<{
+    success: boolean;
+    maxCombinations: number;
+    selectedTags: string[];
+    calculatedAt: string;
+  }> {
+    return this.http.post<{
+      success: boolean;
+      maxCombinations: number;
+      selectedTags: string[];
+      calculatedAt: string;
+    }>(`/rtp-message/rtp/tag-based/max-combinations`, request);
+  }
+
   // Enhanced validation methods
   validateWithTags(request: ValidateRtpRequest & { selectedTags?: string[] }): Observable<RtpResponse> {
     return this.http.post<RtpResponse>(`${this.apiUrl}/tag-based/validate`, request);
@@ -202,6 +216,53 @@ export class RtpService {
         details: string;
       }>;
     }>(`${this.apiUrl}/tag-based/statistics`);
+  }
+
+  // Enhanced hierarchical field selection methods
+  getTagHierarchy(): Observable<{
+    success: boolean;
+    hierarchy: any;
+    generatedAt: string;
+  }> {
+    return this.http.get<{
+      success: boolean;
+      hierarchy: any;
+      generatedAt: string;
+    }>(`/rtp-message/rtp/tag-based/hierarchy`);
+  }
+
+  processFieldSelection(request: { selectedTags: string[] }): Observable<{
+    success: boolean;
+    originalSelection: string[];
+    processedSelection: string[];
+    autoSelected: string[];
+    validation: any;
+    generatedAt: string;
+  }> {
+    return this.http.post<{
+      success: boolean;
+      originalSelection: string[];
+      processedSelection: string[];
+      autoSelected: string[];
+      validation: any;
+      generatedAt: string;
+    }>(`/rtp-message/rtp/tag-based/process-selection`, request);
+  }
+
+  getAutoSelectedFields(tagName: string): Observable<{
+    success: boolean;
+    selectedTag: string;
+    autoSelected: string[];
+    count: number;
+    generatedAt: string;
+  }> {
+    return this.http.get<{
+      success: boolean;
+      selectedTag: string;
+      autoSelected: string[];
+      count: number;
+      generatedAt: string;
+    }>(`/rtp-message/rtp/tag-based/auto-select/${tagName}`);
   }
 
   // File operations

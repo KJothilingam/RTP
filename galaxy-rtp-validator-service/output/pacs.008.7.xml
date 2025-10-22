@@ -2,74 +2,89 @@
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <FIToFICstmrCdtTrf>
         <GrpHdr>
-            <MsgId>MSG459973007</MsgId>
-            <CreDtTm>2025-10-03T15:51:19.9733405</CreDtTm>
+            <Message Identification>M20251022OUUM37A2PEQBPPQ486391676</Message Identification>
+            <Interbank Settlement Date>2025-10-22</Interbank Settlement Date>
+            <Number Of Transactions>1</Number Of Transactions>
+            <Total Interbank Settlement Amount>2148326167744925.60</Total Interbank Settlement Amount>
+            <Creation Date Time>2025-10-22T05:56:02</Creation Date Time>
+            <MsgId>MSG71761126962520</MsgId>
+            <CreDtTm>2025-10-22T15:26:02.520596600</CreDtTm>
             <NbOfTxs>1</NbOfTxs>
-            <TtlIntrBkSttlmAmt Ccy="USD">500007.00</TtlIntrBkSttlmAmt>
-            <IntrBkSttlmDt>2025-10-10</IntrBkSttlmDt>
-            <SttlmInf>
-                <SttlmMtd>CLRG</SttlmMtd>
-                <ClrSys>
-                    <Cd>TCH</Cd>
-                </ClrSys>
-            </SttlmInf>
+            <TtlIntrBkSttlmAmt Ccy="USD">100.00</TtlIntrBkSttlmAmt>
+            <IntrBkSttlmDt>2025-10-22</IntrBkSttlmDt>
         </GrpHdr>
         <CdtTrfTxInf>
+            <Charge Bearer>SLEV</Charge Bearer>
+            <Interbank Settlement Amount>655494761237441.10</Interbank Settlement Amount>
             <PmtId>
-                <InstrId>INSTR459973007</InstrId>
-                <EndToEndId>E2E459973007</EndToEndId>
-                <TxId>TX459973007</TxId>
+                <InstrId>INSTR7</InstrId>
+                <EndToEndId>E2E7</EndToEndId>
+                <TxId>TXN7</TxId>
             </PmtId>
             <PmtTpInf>
                 <SvcLvl>
-                    <Cd>SDVA</Cd>
+                    <Cd>URGP</Cd>
                 </SvcLvl>
                 <LclInstrm>
-                    <Prtry>STANDARD</Prtry>
+                    <Prtry>RTP</Prtry>
                 </LclInstrm>
                 <CtgyPurp>
-                    <Prtry>BUSINESS</Prtry>
+                    <Prtry>CASH</Prtry>
                 </CtgyPurp>
             </PmtTpInf>
-            <IntrBkSttlmAmt Ccy="USD">500007.00</IntrBkSttlmAmt>
-            <ChrgBr>SLEV</ChrgBr>
+            <IntrBkSttlmAmt Ccy="USD">100.00</IntrBkSttlmAmt>
+            <ChrgBr>DEBT</ChrgBr>
             <InstgAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstgAgtBICFI_1759486459973</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </InstgAgt>
             <InstdAgt>
                 <FinInstnId>
-                    <BICFI>DEFAULT_InstdAgtBICFI_1759486459973</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </InstdAgt>
             <Dbtr>
-                <Nm>Lisa Garcia</Nm>
+                <Nm>Jane Smith</Nm>
+                <PstlAdr>
+                    <StrtNm>456 Oak Ave</StrtNm>
+                    <PstCd>90210</PstCd>
+                    <TwnNm>Los Angeles</TwnNm>
+                    <CtrySubDvsn>CA</CtrySubDvsn>
+                    <Ctry>US</Ctry>
+                </PstlAdr>
             </Dbtr>
             <DbtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_DbtrAcctIban_1759486459974</IBAN>
+                    <IBAN>US01TCH0523284715</IBAN>
                 </Id>
-                <Nm>Lisa Garcia Account</Nm>
+                <Nm>Jane Smith Account</Nm>
             </DbtrAcct>
             <DbtrAgt>
                 <FinInstnId>
-                    <BICFI>DEUTUS33</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </DbtrAgt>
             <CdtrAgt>
                 <FinInstnId>
-                    <BICFI>DEUTUS33</BICFI>
+                    <BICFI>CHASUS33</BICFI>
                 </FinInstnId>
             </CdtrAgt>
             <Cdtr>
-                <Nm>Lisa Garcia</Nm>
+                <Nm>Jane Smith</Nm>
+                <PstlAdr>
+                    <StrtNm>456 Oak Ave</StrtNm>
+                    <PstCd>90210</PstCd>
+                    <TwnNm>Los Angeles</TwnNm>
+                    <CtrySubDvsn>CA</CtrySubDvsn>
+                    <Ctry>US</Ctry>
+                </PstlAdr>
             </Cdtr>
             <CdtrAcct>
                 <Id>
-                    <IBAN>DEFAULT_CdtrAcctIban_1759486459974</IBAN>
+                    <IBAN>US01TCH0523284716</IBAN>
                 </Id>
-                <Nm>Lisa Garcia Account</Nm>
+                <Nm>Jane Smith Account</Nm>
             </CdtrAcct>
         </CdtTrfTxInf>
     </FIToFICstmrCdtTrf>
