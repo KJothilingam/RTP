@@ -162,8 +162,8 @@ input[type="number"] {
 
 /* XML Syntax Highlighting for Generated Messages */
 .code-block {
-  background-color: #2d3748;
-  color: #e2e8f0;
+  background-color: #000000;
+  color: #00ff00;
   padding: 16px;
   border-radius: 8px;
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
@@ -172,29 +172,29 @@ input[type="number"] {
   overflow-x: auto;
   white-space: pre-wrap;
   word-wrap: break-word;
-  border: 1px solid #4a5568;
+  border: 1px solid #333333;
   position: relative;
 }
 
-/* XML Tags - Light Blue */
+/* XML Tags - Green */
 .code-block .xml-tag,
 .code-block .xml-declaration {
-  color: #63b3ed;
+  color: #00ff00;
 }
 
-/* XML Attribute Names - Light Orange/Yellow */
+/* XML Attribute Names - Green */
 .code-block .xml-attr-name {
-  color: #f6ad55;
+  color: #00ff00;
 }
 
-/* XML Attribute Values - Light Green */
+/* XML Attribute Values - Green */
 .code-block .xml-attr-value {
-  color: #68d391;
+  color: #00ff00;
 }
 
-/* XML Content - White */
+/* XML Content - Green */
 .code-block .xml-content {
-  color: #f7fafc;
+  color: #00ff00;
 }
 
 /* Enhanced syntax highlighting for XML */
@@ -244,17 +244,17 @@ input[type="number"] {
 }
 
 .code-block::-webkit-scrollbar-track {
-  background: #4a5568;
+  background: #333333;
   border-radius: 4px;
 }
 
 .code-block::-webkit-scrollbar-thumb {
-  background: #718096;
+  background: #666666;
   border-radius: 4px;
 }
 
 .code-block::-webkit-scrollbar-thumb:hover {
-  background: #a0aec0;
+  background: #999999;
 }
 
 /* XML Editor styling */

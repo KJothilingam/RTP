@@ -496,7 +496,7 @@
                     </div>
                     <div>
                       <h4 class="font-medium text-slate-900">{{ message.fileName }}</h4>
-                      <p class="text-sm text-slate-500">{{ message.size }} characters • {{ message.generatedAt | date:'short' }}</p>
+                      <p class="text-sm text-slate-500">{{ message.generatedAt | date:'short' }}</p>
                     </div>
                   </div>
                   <div class="flex items-center space-x-2">
@@ -549,7 +549,7 @@
                 </div>
                 
                 <!-- XML Preview -->
-                <div class="bg-slate-50 rounded-md p-3">
+                <div class="code-block">
                   <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-medium text-slate-600 uppercase tracking-wide">XML Preview</span>
                     <button
@@ -558,7 +558,7 @@
                       {{ isXmlExpanded[message.id] ? 'Collapse' : 'Expand' }}
                     </button>
                   </div>
-                  <pre class="text-xs text-slate-700 overflow-x-auto" 
+                  <pre class="text-xs overflow-x-auto" 
                        [class.max-h-32]="!isXmlExpanded[message.id]"
                        [class.overflow-hidden]="!isXmlExpanded[message.id]">{{ message.xmlContent }}</pre>
                 </div>
